@@ -2,7 +2,7 @@
 
 I've run a residential and commercial cleaning company in Fresno, California for 26 years. Over the past year I've used AI (Claude Code) to automate the office side of the business: schedules, client records, email, websites and phone answering. Now I build the same tools for other local small businesses.
 
-**Website:** [lljanitorialservice.com](https://www.lljanitorialservice.com) · **X:** [@JuanL95](https://x.com/JuanL95)
+**Website:** [lljanitorialservices.com](https://lljanitorialservices.com) · **X:** [@JuanL95](https://x.com/JuanL95)
 
 ---
 
