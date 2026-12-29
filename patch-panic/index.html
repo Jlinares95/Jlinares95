@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Patch Panic</title>
-<meta name="claude:search" content="Patch Panic is a first-person 3D game about plugging the internet back in. Walk around a bright blue data center, pull plugs out of a giant tangle of colourful cables, and match each one to its numbered port on servers with faces. Earn cash for upgrades such as extra hands, a port finder and helper bots. A cozy cable sorting and incremental upgrade game with touch controls.">
+<meta name="claude:search" content="Patch Panic is a first-person 3D game about plugging the internet back in. Walk around a bright blue data center, pull plugs out of a giant tangle of colourful cables, and match each one to its numbered port on servers with faces. Earn cash for upgrades such as extra hands, a port finder and helper bots. A cozy cable sorting and incremental upgrade game with mouse and keyboard or touch controls.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#14214d">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -58,12 +58,14 @@ h1,h2{margin:0;font-weight:800;line-height:1}h1{font-size:clamp(46px,14vw,58px)}
 #sheet{background:var(--cream);width:100%;max-width:560px;max-height:86%;border-radius:24px 24px 0 0;display:flex;flex-direction:column}
 #sheet header{display:flex;align-items:center;gap:12px;padding:14px 16px 10px}#sheet h2{flex:1}
 #wallet{font-weight:800;font-size:24px}#close{background:var(--ink);color:var(--cream);border-radius:14px;padding:0 18px}
-#list{overflow-y:auto;padding:0 16px 18px;margin:0;list-style:none;-webkit-overflow-scrolling:touch}
+#list{overflow-y:auto;flex:1;padding:0 16px 18px;margin:0;list-style:none;-webkit-overflow-scrolling:touch}
 #list li{display:grid;grid-template-columns:44px minmax(0,1fr) 88px;gap:12px;align-items:center;padding:11px 0;border-top:2px solid #14214d1f}
 #list svg{width:44px;height:44px;border-radius:12px;background:#2d5fd0;color:#fff;padding:8px}
 #list b{font-weight:800;font-size:17px;line-height:1.15;display:block}#list small{font-size:14px;line-height:1.25;display:block}
 #list button{border-radius:14px;background:var(--sun);box-shadow:0 3px 0 #a87b00;padding:0 6px}
 #list button:disabled{background:#e6dfc9;box-shadow:none;color:#5b6180;cursor:default}
+#feel{display:flex;align-items:center;gap:14px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid #14214d1f;font-weight:800}#feel input{flex:1;height:32px;accent-color:#14214d;font-size:16px}
+.mouse #act,.steer #dot{display:none}.mouse #hint{bottom:28px;max-width:520px}.locked #c{cursor:none}.mouse #aim{top:calc(50% + 34px)}
 [hidden]{display:none!important}
 @media(max-height:480px){#hint{bottom:16px}#act{width:80px;height:80px}}
 @media(prefers-reduced-motion:reduce){#hint{transition:none}.pop{animation-duration:1.1s;top:36%}}
@@ -79,7 +81,7 @@ h1,h2{margin:0;font-weight:800;line-height:1}h1{font-size:clamp(46px,14vw,58px)}
 <button id="act" hidden disabled>Grab</button>
 <div id="title" class="veil"><div class="card"><h1>Patch Panic</h1><p id="blurb">Somebody unplugged the internet. Pull a cable from the pile, find its port and plug the world back in.</p><button class="go" id="start">Start plugging</button><button class="alt" id="reset" hidden>Start over</button></div></div>
 <div id="end" class="veil" hidden><div class="card"><h2 id="endH"></h2><p id="endP"></p><button class="go" id="next"></button></div></div>
-<div id="shop" class="veil" hidden><div id="sheet" role="dialog" aria-label="Upgrades"><header><h2>Upgrades</h2><div id="wallet"></div><button id="close">Done</button></header><ul id="list"></ul></div></div>
+<div id="shop" class="veil" hidden><div id="sheet" role="dialog" aria-label="Upgrades"><header><h2>Upgrades</h2><div id="wallet"></div><button id="close">Done</button></header><ul id="list"></ul><label id="feel">Look speed<input id="sens" type="range" min="0.4" max="2.5" step="0.1" value="1"></label></div></div>
 <script>var THREE=(()=>{var tr=Object.defineProperty;var $c=Object.getOwnPropertyDescriptor;var Kc=Object.getOwnPropertyNames;var Qc=Object.prototype.hasOwnProperty;var jc=(i,t)=>{for(var e in t)tr(i,e,{get:t[e],enumerable:!0})},tl=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of Kc(t))!Qc.call(i,s)&&s!==e&&tr(i,s,{get:()=>t[s],enumerable:!(n=$c(t,s))||n.enumerable});return i};var el=i=>tl(tr({},"__esModule",{value:!0}),i);var jp={};jc(jp,{BoxGeometry:()=>ln,BufferAttribute:()=>ue,BufferGeometry:()=>me,CanvasTexture:()=>Bs,CircleGeometry:()=>zs,Color:()=>Lt,ConeGeometry:()=>ks,CylinderGeometry:()=>zi,DirectionalLight:()=>Ys,DoubleSide:()=>ze,DynamicDrawUsage:()=>Fc,Euler:()=>Le,Fog:()=>Us,Group:()=>vn,HemisphereLight:()=>qs,InstancedMesh:()=>Fs,Matrix4:()=>Yt,Mesh:()=>xe,MeshBasicMaterial:()=>pi,MeshLambertMaterial:()=>Gs,Object3D:()=>he,PerspectiveCamera:()=>_e,PlaneGeometry:()=>gi,Points:()=>Os,PointsMaterial:()=>Bi,Quaternion:()=>qe,Raycaster:()=>Zs,RepeatWrapping:()=>Li,RingGeometry:()=>Vs,RoundedBoxGeometry:()=>Qs,SRGBColorSpace:()=>Me,Scene:()=>Ns,SphereGeometry:()=>Hs,Vector2:()=>Nt,Vector3:()=>U,WebGLRenderer:()=>Ds,mergeGeometries:()=>qc});/**
  * @license
  * Copyright 2010-2024 Three.js Authors
@@ -3913,8 +3915,12 @@ void main() {
 {
 /* ---------- Tuning: change these to change how the game feels ---------- */
 const T={
-  walk:4.2,            // metres per second
-  look:.0062,          // how far a drag turns you
+  walk:4.8,            // metres per second
+  run:1.5,             // times faster while holding Shift
+  grip:11,             // how quickly you speed up and stop
+  look:.0062,          // how far a thumb drag turns you
+  mouse:.0023,         // how far the mouse turns you
+  steer:2.6,           // turning speed when the mouse can't be captured
   reach:3.8,           // how far away you can grab and plug
   pay:5,               // cash for each plug, times the wing number
   drip:.03,            // cash per second from each plugged cable
@@ -4065,7 +4071,7 @@ const conf=new THREE.Points(confG,new THREE.PointsMaterial({size:.13,vertexColor
 function party(p){for(let i=0;i<confN;i++){confP.set([p.x+rnd(-1,1),p.y+rnd(-.5,.5),p.z+rnd(-1,1)],i*3);confV[i]=[rnd(-2,2),rnd(2,6),rnd(-2,2)];cc.set(HUES[i%10]);confC.set([cc.r,cc.g,cc.b],i*3)}confG.attributes.color.needsUpdate=true;confT=2.500;conf.visible=true}
 
 /* ---------- Game state ---------- */
-const me={p:V(0,1.620,8.200),yaw:0,pitch:-.12,bob:0};
+const me={p:V(0,1.620,8.200),yaw:0,pitch:-.12,bob:0,vx:0,vz:0};
 let held=[],slots=[],queue=[],bots=[],paused=true,time=0,target=null,tapped=null,done=new Set(),stage=0;
 const slotSpot=i=>{const a=i/SLOTS*TAU+.09,r=4.250+(i*37%10)*.09,turn=((i*53)%10-4.500)*.1;return{a,pos:V(Math.cos(a)*r,.13,Math.sin(a)*r),dir:V(Math.cos(a+turn),0,Math.sin(a+turn))}};
 function fill(i){const id=queue.shift()??-1,q=slotSpot(i);slots[i]={id,i,...q};
@@ -4121,10 +4127,10 @@ function finish(id,path,mine){
   ui();keep();if(done.size===N)win();
 }
 function win(){
-  paused=true;const a=TOWNS[(M.town-1)%5][0],b=TOWNS[M.town%5][0];
+  paused=true;release();me.vx=me.vz=0;const a=TOWNS[(M.town-1)%5][0],b=TOWNS[M.town%5][0];
   $('endH').textContent=`${a} is back online`;$('endP').textContent=`All ${N} cables are in. ${b} has the same problem, and everything there pays twice as much. You keep your upgrades.`;$('next').textContent=`Go to ${b}`;$('end').hidden=false;party(V(me.p.x-Math.sin(me.yaw)*4,3,me.p.z-Math.cos(me.yaw)*4));
 }
-$('next').onclick=()=>{M.town++;M.done=[];keep();$('end').hidden=true;paused=false;town()};
+$('next').onclick=()=>{M.town++;M.done=[];keep();$('end').hidden=true;paused=false;town();if(mode==='lock')capture()};
 
 /* What is under a screen point: a loose plug or a port */
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),tmp=V();
@@ -4164,11 +4170,25 @@ function go(b,to,dt){const p=b.g.position,dx=to.x-p.x,dz=to.z-p.z,l=Math.hypot(d
   let t=Math.atan2(dx,dz)-b.g.rotation.y;t=((t+Math.PI)%TAU+TAU)%TAU-Math.PI;b.g.rotation.y+=t*Math.min(1,dt*8);return false}
 
 /* ---------- Moving ---------- */
+/* Mouse: captured like a PC game where the browser allows it. Where it doesn't
+   (some embedded views), 'steer' turns you towards wherever the cursor is. */
+let mode='touch',lockWorks=false,sens=clamp(+load('patch-sens','1')||1,.4,2.500);const cur={x:0,y:0,on:false};
+const locked=()=>document.pointerLockElement===$('c');
+function setMode(m){mode=m;document.body.classList.toggle('mouse',m!=='touch');document.body.classList.toggle('steer',m==='steer');$('shopBtn').firstChild.data=m==='touch'?'Upgrades':'Upgrades (U)'}
+function noLock(){if(!lockWorks&&!locked()&&mode!=='steer'){setMode('steer');hint('Move the mouse left or right to turn, WASD to walk, click to grab',9)}}
+function capture(){if(mode==='touch')setMode('lock');if(mode!=='lock'||locked())return;document.activeElement?.blur();
+  try{const q=$('c').requestPointerLock();q?.catch?.(noLock)}catch{noLock()}setTimeout(noLock,900)}
+const release=()=>{if(locked())document.exitPointerLock()};
+document.addEventListener('pointerlockerror',noLock);
+document.addEventListener('pointerlockchange',()=>{document.body.classList.toggle('locked',locked());if(locked()){lockWorks=true;if(mode!=='lock')setMode('lock')}else{for(const k in keys)keys[k]=0;if(!paused&&$('shop').hidden)hint('Click to look around again',30)}});
+document.addEventListener('mousemove',e=>{if(!locked()||paused||!$('shop').hidden)return;const x=clamp(e.movementX,-160,160),y=clamp(e.movementY,-160,160);me.yaw-=x*T.mouse*sens;me.pitch=clamp(me.pitch-y*T.mouse*sens,-1.300,1.100)});
 const keys={},stick={id:null,x:0,y:0,ox:0,oy:0},eye={id:null},down=new Map();
 function step(dt){
   let fx=stick.x+(keys.KeyD||0)-(keys.KeyA||0),fy=-stick.y+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0);me.yaw+=((keys.ArrowLeft||0)-(keys.ArrowRight||0))*dt*2;
   const l=Math.hypot(fx,fy);if(l>1){fx/=l;fy/=l}
-  const v=T.walk*(1+L('shoes')*.14)*dt,s=Math.sin(me.yaw),c=Math.cos(me.yaw);me.p.x+=(fx*c-fy*s)*v;me.p.z+=(-fx*s-fy*c)*v;if(l>.1)me.bob+=dt*10*Math.min(l,1);
+  if(mode==='steer'&&cur.on){const x=cur.x,z=Math.max(0,Math.abs(x)-.18)/.82;me.yaw-=Math.sign(x)*z**1.400*T.steer*sens*dt;me.pitch+=(clamp(cur.y*1.050-.1,-1.200,1)-me.pitch)*(1-Math.exp(-dt*9))}
+  const v=T.walk*(1+L('shoes')*.14)*(keys.ShiftLeft||keys.ShiftRight?T.run:1),s=Math.sin(me.yaw),c=Math.cos(me.yaw),ease=1-Math.exp(-dt*T.grip);
+  me.vx+=((fx*c-fy*s)*v-me.vx)*ease;me.vz+=((-fx*s-fy*c)*v-me.vz)*ease;me.p.x+=me.vx*dt;me.p.z+=me.vz*dt;me.bob+=Math.hypot(me.vx,me.vz)*dt*2;
   me.p.x=clamp(me.p.x,-HALL+.7,HALL-.7);me.p.z=clamp(me.p.z,-HALL+.7,HALL-.7);
   const q=Math.hypot(me.p.x,me.p.z);if(q<5.300&&q>0){me.p.x*=5.300/q;me.p.z*=5.300/q}
   for(const k of racks){const dx=me.p.x-k.pos.x,dz=me.p.z-k.pos.z,ax=k.half[0]+.5-Math.abs(dx),az=k.half[1]+.5-Math.abs(dz);if(ax>0&&az>0){if(ax<az)me.p.x+=Math.sign(dx||1)*ax;else me.p.z+=Math.sign(dz||1)*az}}
@@ -4178,22 +4198,27 @@ function step(dt){
 }
 const cv=$('c');
 cv.onpointerdown=e=>{
-  if(paused)return;wake();try{cv.setPointerCapture(e.pointerId)}catch{}
+  if(paused)return;wake();
+  if(e.pointerType==='mouse'){if(e.button)return;if(mode==='touch'||(mode==='lock'&&!locked())){capture();hint('');return}use(mode==='steer'?look(cur.x,cur.y,.16):target);return}
+  if(mode!=='touch'){setMode('touch');release()}
+  try{cv.setPointerCapture(e.pointerId)}catch{}
   down.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now(),move:0});
-  if(e.pointerType!=='mouse'&&e.clientX<innerWidth*.45&&stick.id===null){stick.id=e.pointerId;stick.ox=e.clientX;stick.oy=e.clientY}
+  if(e.clientX<innerWidth*.45&&stick.id===null){stick.id=e.pointerId;stick.ox=e.clientX;stick.oy=e.clientY}
   else if(eye.id===null){eye.id=e.pointerId;eye.x=e.clientX;eye.y=e.clientY}
 };
 cv.onpointermove=e=>{
+  if(e.pointerType==='mouse'){cur.x=e.clientX/innerWidth*2-1;cur.y=1-e.clientY/innerHeight*2;cur.on=true;return}
   const d=down.get(e.pointerId);if(!d)return;d.move=Math.max(d.move,Math.hypot(e.clientX-d.x,e.clientY-d.y));
   if(e.pointerId===stick.id){let x=(e.clientX-stick.ox)/50,y=(e.clientY-stick.oy)/50;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}if(d.move<8)return;stick.x=x;stick.y=y;const k=$('stick');k.hidden=false;k.style.left=stick.ox+'px';k.style.top=stick.oy+'px';k.firstChild.style.transform=`translate(${x*36}px,${y*36}px)`}
-  else if(e.pointerId===eye.id){me.yaw-=(e.clientX-eye.x)*T.look;me.pitch=clamp(me.pitch-(e.clientY-eye.y)*T.look,-1.300,1.100);eye.x=e.clientX;eye.y=e.clientY}
+  else if(e.pointerId===eye.id){me.yaw-=(e.clientX-eye.x)*T.look*sens;me.pitch=clamp(me.pitch-(e.clientY-eye.y)*T.look*sens,-1.300,1.100);eye.x=e.clientX;eye.y=e.clientY}
 };
 cv.onpointerup=cv.onpointercancel=e=>{
   const d=down.get(e.pointerId);down.delete(e.pointerId);if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;$('stick').hidden=true}if(e.pointerId===eye.id)eye.id=null;
   if(d&&!paused&&e.type==='pointerup'&&d.move<9&&performance.now()-d.t<350)use(look(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2,.13));
 };
-addEventListener('keydown',e=>{if(e.key==='Escape')return closeShop();if(paused||!$('shop').hidden)return;keys[e.code]=1;if((e.code==='KeyE'||e.code==='Space')&&!e.repeat&&e.target.tagName!=='BUTTON')use(target)});
-addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
+cv.onpointerleave=()=>{cur.on=false};
+addEventListener('keydown',e=>{if(e.key==='Escape')return closeShop();if(e.code==='KeyU'&&!paused&&!e.repeat)return $('shop').hidden?openShop():closeShop();if(e.code==='Space'&&e.target.tagName!=='BUTTON')e.preventDefault();if(paused||!$('shop').hidden)return;keys[e.code]=1;if((e.code==='KeyE'||e.code==='Space')&&!e.repeat&&e.target.tagName!=='BUTTON')use(target)});
+addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0;cur.on=false});
 $('act').onclick=()=>{wake();use(target)};
 
 /* ---------- Interface ---------- */
@@ -4214,9 +4239,10 @@ function shop(){
 }
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const u=UP[b.dataset.i];if(L(u.k)>=u.max||price(u)>M.cash)return;
   M.cash-=price(u);M.up[u.k]=L(u.k)+1;keep();wake();tone(660,990,.12,'triangle',.15);if(u.k==='key')openWing(L('key')+1);if(u.k==='bot')staff();shop();ui();$('buy-'+u.k).focus({preventScroll:true})};
-const closeShop=()=>{$('shop').hidden=true};
-$('shopBtn').onclick=()=>{wake();for(const k in keys)keys[k]=0;shop();$('shop').hidden=false;$('close').focus()};$('close').onclick=closeShop;$('shop').onclick=e=>{if(e.target.id==='shop')closeShop()};
-$('start').onclick=()=>{wake();$('title').hidden=true;$('start').blur();for(const i of['under','act','dot'])$(i).hidden=false;paused=false;hint(done.size?'Welcome back':'Left thumb walks, right thumb looks. Tap a loose plug to grab it',done.size?2:12)};
+const closeShop=()=>{if($('shop').hidden)return;$('shop').hidden=true;if(mode==='lock')capture()};
+const openShop=()=>{wake();for(const k in keys)keys[k]=0;me.vx=me.vz=0;shop();$('shop').hidden=false;release();$('close').focus()};$('shopBtn').onclick=openShop;
+$('sens').value=sens;$('sens').oninput=e=>{sens=+e.target.value;save('patch-sens',sens)};$('close').onclick=closeShop;$('shop').onclick=e=>{if(e.target.id==='shop')closeShop()};
+$('start').onclick=e=>{wake();if(e.pointerType==='mouse'||(!e.pointerType&&matchMedia('(pointer:fine)').matches))capture();$('title').hidden=true;$('start').blur();for(const i of['under','act','dot'])$(i).hidden=false;paused=false;hint(mode==='lock'?'Mouse looks, WASD walks, Shift runs, click to grab. Esc frees the mouse':done.size?'Welcome back':'Left thumb walks, right thumb looks. Tap a loose plug to grab it',12)};
 $('reset').onclick=()=>{if($('reset').dataset.sure){M=blank();keep();stage=0;town();$('reset').hidden=true;$('start').textContent='Start plugging'}else{$('reset').dataset.sure=1;$('reset').textContent='Tap again to erase progress'}};
 
 /* ---------- Sound ---------- */
@@ -4231,7 +4257,7 @@ function buzz(n=12){try{navigator.vibrate?.(n)}catch{}}
 /* ---------- Every frame ---------- */
 const hand=V(),fwd=V(),rgt=V(),upv=V();
 function pose(){
-  const bob=calm.matches?0:Math.sin(me.bob)*.035;cam.position.set(me.p.x,me.p.y+bob,me.p.z);cam.rotation.set(me.pitch,me.yaw,0);cam.updateMatrixWorld();
+  const bob=calm.matches?0:Math.sin(me.bob)*.018*Math.min(1,Math.hypot(me.vx,me.vz)/3);cam.position.set(me.p.x,me.p.y+bob,me.p.z);cam.rotation.set(me.pitch,me.yaw,0);cam.updateMatrixWorld();
   cam.matrixWorld.extractBasis(rgt,upv,fwd);fwd.negate();let n=0;
   held.forEach((h,i)=>{
     const side=(cam.aspect<.8?.2:.42)-i*.13;hand.copy(cam.position).addScaledVector(fwd,.8).addScaledVector(rgt,side).addScaledVector(upv,-.36-(i%2)*.05);
@@ -4241,8 +4267,8 @@ function pose(){
   });
   for(const b of bots)if(b.id>=0){const r=b.g.rotation.y,f=V(Math.sin(r),0,Math.cos(r)),p=b.g.position.clone().addScaledVector(f,.42).setY(.5);put(carry,n,p,f,1,hueOf(b.id));tube(live,n,[...b.path.map(q=>V(q.x,.06,q.z)),V(b.g.position.x-f.x*.4,.08,b.g.position.z-f.z*.4),p.clone().addScaledVector(f,-.2)],.045,hueOf(b.id));n++}
   for(let i=n;i<11;i++)put(carry,i,V(0,-2,0),V(0,0,1),0);count(live,n);
-  target=paused?null:look(0,0,.3);
-  const A=$('act'),t=target;A.disabled=!t;A.textContent=t?.port!=null?'Plug in':'Grab';aimRing.visible=!!t;$('aim').hidden=!t;
+  target=paused?null:mode==='steer'?look(cur.x,cur.y,.16):look(0,0,.3);
+  const A=$('act'),t=target;A.disabled=!t;A.textContent=t?.port!=null?'Plug in':'Grab';aimRing.visible=!!t;$('aim').hidden=!t;if(mode==='steer'){$('aim').style.left=(cur.x+1)*50+'%';$('aim').style.top=`calc(${(1-cur.y)*50}% + 44px)`}else $('aim').style.left=$('aim').style.top='';
   if(t){if(t.slot!=null){const s=slots[t.slot];aimRing.position.copy(s.pos).setY(.2);aimRing.lookAt(cam.position);aimRing.scale.setScalar(1.900);$('aim').textContent=`${tag(s.id)} ${NAMES[Math.floor(s.id/PORTS)]}`}
     else{const k=racks[Math.floor(t.port/PORTS)];aimRing.position.copy(portAt(t.port,.64));aimRing.rotation.set(0,k.g.rotation.y,0);aimRing.scale.setScalar(1);$('aim').textContent=open(t.port)?tag(t.port):'Locked'}}
   glows.forEach((g,i)=>{const h=held[i];g.visible=!!h&&L('find')>0;if(g.visible){g.position.copy(portAt(h.id,.632));g.rotation.set(0,racks[Math.floor(h.id/PORTS)].g.rotation.y,0);g.scale.setScalar(1.100+(calm.matches?0:Math.sin(time*6)*.14))}});
