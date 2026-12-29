@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First Spark</title>
-<meta name="claude:search" content="An electronics practice game on a virtual workbench. Players drag parts onto a breadboard, run jumper wires, fill in Arduino code and power it up, for the ELEGOO UNO R3 and Freenove ESP32-S3 starter kits. Yellow cutting mat look with a working circuit simulator, a multimeter, 13 guided builds and a parts guide. Similar to a breadboard or Arduino simulator.">
+<meta name="claude:search" content="An electronics practice game on a virtual workbench. Players drag parts onto a breadboard, run jumper wires, fill in Arduino code and power it up, for the ELEGOO UNO R3 and Freenove ESP32-S3 starter kits plus Raspberry Pi and Pico. A workshop teaches gears, servo torque, 3D printed parts, rover steering, a robot arm and line following. Yellow cutting mat look with a working circuit simulator, a multimeter, 24 builds and a parts guide. Similar to a breadboard or Arduino simulator.">
 <meta name="theme-color" content="#1b1c20">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="First Spark">
@@ -45,13 +45,15 @@ text{pointer-events:none}.ring{fill:none;stroke:#1f56e0;stroke-width:3;animation
 @keyframes p{to{stroke-opacity:.35}}@keyframes d{to{stroke-dashoffset:-12}}@keyframes b{50%{transform:translateX(-14px)}}.bob{animation:b 2.4s infinite}
 dialog{border:0;border-radius:18px;padding:22px;width:min(640px,94vw);max-height:90dvh;overflow:auto;color:var(--ink);background:#fff}dialog::backdrop{background:#1b1c20b0}dialog h2{font-size:28px;line-height:1.1;margin-bottom:10px}dialog h3{margin:16px 0 4px;font-size:18px}dialog ul{padding-left:20px}dialog li{margin-bottom:6px}dialog>.big{margin-top:16px;width:100%}
 pre.c{background:#17181b;color:#f1f1ee;padding:12px;border-radius:10px;overflow-x:auto;margin:14px 0 6px;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}pre i{font-style:normal}pre .k{color:#8db8ff}pre .s{color:#a5e3b5}pre .d{color:#ffb26b}pre select{background:#fff;color:#111;border:0;border-radius:7px;font:700 16px ui-monospace,Consolas,monospace;padding:5px 4px;min-height:36px;max-width:70vw}pre select.todo{background:var(--y)}
+.sg{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;line-height:1.2}.seg{display:flex;gap:6px;margin-top:4px}.seg button{flex:1;padding:6px 4px;background:#ece9e0}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}.shop{margin:44px 0}.shop p,.lead{margin-bottom:12px;max-width:60ch}.shop .t{margin-bottom:2px}.shop ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}main h2.t:has(+.lead){margin-bottom:2px}.lab pre select{min-width:52px}.lab #card .hint{margin:4px 0!important}
 .foot{display:flex;flex-wrap:wrap;gap:8px;margin:18px -22px -22px;padding:14px 22px;background:#fff;position:sticky;bottom:-22px;border-top:2px solid var(--line)}
-@media(max-width:820px){header,.kits,.safe{grid-template-columns:minmax(0,1fr)}header{padding-top:20px}
+@media(max-width:820px){header,.kits,.safe,.shop ol{grid-template-columns:minmax(0,1fr)}header{padding-top:20px}
  #bench{grid-template:"top" auto "sc" minmax(0,1fr) "side" auto/minmax(0,1fr)}#side{flex-direction:column-reverse;max-height:46dvh}#card{padding:10px 14px 12px;max-height:31dvh}#card h2{font-size:18px;margin-bottom:4px}#card{font-size:15px;line-height:1.4}nav{gap:4px;padding:5px 6px}nav button{padding:6px 9px;font-size:14px}nav h1{font-size:13px;line-height:1.15;white-space:normal;max-height:2.3em}#tray{padding:6px 8px}#tray button{min-width:64px}#tray svg{height:28px}dt{display:inline}dt::after{content:". "}dd{display:inline}dd::after{content:"\A";white-space:pre}#ser{height:64px}}
+@media(max-width:820px){.lab #side{max-height:54dvh}.lab #card{max-height:54dvh}.lab .seg button,.lab .row button{min-height:40px}.lab .f{margin-top:4px}.lab .row{margin-top:8px;flex-wrap:nowrap}.lab .row button{flex:1;padding:6px}.lab #card{font-size:14px}.lab .f input{height:32px}.lab .goals{margin:0 0 4px}.lab .goals li{padding-top:1px;padding-bottom:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="home">
-<header><div><h1>First Spark</h1><p>Build your two starter kits here first. Break things for free, then do it for real.</p><button class="big" id="go">Start</button><span id="cnt"></span></div>
+<header><div><h1>First Spark</h1><p>Practise circuits, mechanics and robots here first. Break things for free, then build them for real.</p><button class="big" id="go">Start</button><span id="cnt"></span></div>
 <svg viewBox="0 0 560 330" aria-hidden="true"><defs><radialGradient id="hg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ff7a5c" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a5c" stop-opacity="0"/></radialGradient></defs>
 <path d="M30 300L120 176H540L500 300z" fill="#e0a613"/><path d="M60 268h420v36H60z" fill="#d9d6ca"/><path d="M60 268L128 186H520L480 268z" fill="#f7f6f1"/><path d="M480 268L520 186V218L480 304z" fill="#c4c0b2"/><path d="M95 227H501M91 232H498" stroke="#dcdad0" stroke-width="4"/>
 <g stroke="#3a3a3d" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 22"><path d="M126 204H498M118 214H494M104 240H488M96 250H484"/></g>
@@ -59,11 +61,13 @@ pre.c{background:#17181b;color:#f1f1ee;padding:12px;border-radius:10px;overflow-
 <path d="M150 238q40-34 84 0" stroke="#9aa0a6" stroke-width="5" fill="none"/><g transform="rotate(-1 192 220)"><rect x="160" y="206" width="64" height="24" rx="11" fill="#7fc4dd"/><path d="M174 206v24M186 206v24" stroke="#c22" stroke-width="6"/><path d="M198 206v24" stroke="#6b3a1a" stroke-width="6"/><path d="M212 206v24" stroke="#c9a227" stroke-width="4"/></g>
 <path d="M104 246C40 150 60 60 -10 40" stroke="#e23b2e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M400 214C420 90 500 90 570 50" stroke="#26262b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M440 246C470 150 530 150 570 130" stroke="#2366e8" stroke-width="9" fill="none" stroke-linecap="round"/></svg></header>
 <main><div><div class="kits"><section><h2>ELEGOO UNO R3</h2><p>Learn here first. It runs on 5V and forgives mistakes.</p><ol id="l-uno"></ol></section><section><h2>Freenove ESP32-S3</h2><p>The robot brain. Wi-Fi and a camera, but its pins are 3.3V.</p><ol id="l-esp"></ol></section></div>
-<section class="safe"><h2>Before you plug in the real ones</h2><ul><li>Change wiring only with USB and batteries unplugged.</li><li>Meter on continuity between + and −. If it beeps, find the short before you power up.</li><li>Every LED gets its own resistor.</li><li>Never put 5V on an ESP32-S3 pin. The bottom rail is 5V in these builds.</li><li>Motors get power from a supply or battery, never from a signal pin.</li><li>If a chip gets hot or something smells, unplug first and think second.</li></ul></section>
-<h2 class="t">What is in your boxes</h2><div id="dr"></div>
-<p class="fine">Pins and wiring come from the ELEGOO Super Starter Kit tutorial (V1.0, 2017) and the Freenove C tutorial and sketches for this kit. Kits change over time, so go by the printed card and tutorial that came with yours. The radar and the 3.3V voltage divider are our additions. Breadboards here show 22 of the real 63 columns, and the ESP32 sits below the breadboard so you can see its pins.</p></div></main></div>
-<div id="bench" hidden><nav><button data-do="home" aria-label="Back to all builds">Back</button><h1 id="ttl"></h1><button data-do="undo" id="un">Undo</button><button data-do="meter" id="mt">Meter</button><button data-do="code" id="cd">Code</button><button data-do="power" id="pw">Plug in</button></nav>
-<div id="sc"><svg id="scene" viewBox="0 0 400 500" role="img" aria-label="Workbench"><defs><pattern id="mat" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#ffc62e"/><path d="M40 0H0V40" fill="none" stroke="#eeb31a" stroke-width="1.4"/></pattern><radialGradient id="gr"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff6a50" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a50" stop-opacity="0"/></radialGradient></defs><g id="all"><g id="bg"></g><g id="parts"></g><g id="wires"></g><g id="usb"></g></g><g id="ghost"></g><g id="dragl"></g></svg><button id="fit" data-do="fit" hidden>Whole bench</button><div id="loupe" hidden><svg id="lv"><use href="#all"/><use href="#dragl"/></svg></div><div id="toast" role="status" hidden></div></div>
+<section class="shop"><h2 class="t">Workshop</h2><p>What turns a circuit into a machine. Play with these any time, they need no wiring.</p><ol id="l-lab"></ol></section>
+<h2 class="t">Next boards</h2><p class="lead">Not in your kits. Try them here before you spend anything.</p><div class="kits"><section><h2>Raspberry Pi Pico 2 W</h2><p>Small and cheap, and it speaks Python. 3.3V pins.</p><ol id="l-pico"></ol></section><section><h2>Raspberry Pi</h2><p>A full computer with pins, for cameras and AI. 3.3V pins.</p><ol id="l-pi"></ol></section></div>
+<section class="safe"><h2>Before you plug in the real ones</h2><ul><li>Change wiring only with USB and batteries unplugged.</li><li>Meter on continuity between + and −. If it beeps, find the short before you power up.</li><li>Every LED gets its own resistor.</li><li>Never put 5V on an ESP32, Pico or Raspberry Pi pin. Only the UNO is made for it.</li><li>Motors get power from a supply or battery, never from a signal pin.</li><li>If a chip gets hot or something smells, unplug first and think second.</li></ul></section>
+<h2 class="t">Your parts, and what to get next</h2><div id="dr"></div>
+<p class="fine">Pins and wiring come from the ELEGOO Super Starter Kit tutorial (V1.0, 2017) and the Freenove C tutorial and sketches for this kit. Kits change over time, so go by the printed card and tutorial that came with yours. The radar and the 3.3V voltage divider are our additions. Raspberry Pi and Pico pins come from their makers' own pinouts. The workshop uses simple models to teach the idea, so test the real part before you trust it with a load. Breadboards here show 22 of the real 63 columns, and boards sit below the breadboard so you can see their pins.</p></div></main></div>
+<div id="bench" hidden><nav><button data-do="home" aria-label="Back to all builds">Back</button><h1 id="ttl"></h1><button data-do="why" id="wy" hidden>Why</button><button data-do="undo" id="un">Undo</button><button data-do="meter" id="mt">Meter</button><button data-do="code" id="cd">Code</button><button data-do="power" id="pw">Plug in</button></nav>
+<div id="sc"><svg id="scene" viewBox="0 0 400 500" role="img" aria-label="Workbench"><defs><pattern id="mat" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#ffc62e"/><path d="M40 0H0V40" fill="none" stroke="#eeb31a" stroke-width="1.4"/></pattern><radialGradient id="gr"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff6a50" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a50" stop-opacity="0"/></radialGradient><radialGradient id="gry"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe14d" stop-opacity=".85"/><stop offset="1" stop-color="#ffe14d" stop-opacity="0"/></radialGradient><radialGradient id="grg"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#4fe08a" stop-opacity=".85"/><stop offset="1" stop-color="#4fe08a" stop-opacity="0"/></radialGradient></defs><g id="all"><g id="bg"></g><g id="parts"></g><g id="wires"></g><g id="usb"></g></g><g id="ghost"></g><g id="dragl"></g></svg><button id="fit" data-do="fit" hidden>Whole bench</button><div id="loupe" hidden><svg id="lv"><use href="#all"/><use href="#dragl"/></svg></div><div id="toast" role="status" hidden></div></div>
 <div id="side"><div id="card"></div><div id="tray"></div></div></div>
 <div id="chip" hidden></div><dialog id="dlg"></dialog>
 <script>
@@ -400,24 +404,170 @@ const DRAWER=[
  ['Basics',[['Resistors','EF','Limit current. 220 Ω for LEDs, 10 kΩ for holding inputs steady, 1 kΩ for in between.'],['LEDs','EF','One-way lights. Long leg is plus.'],['RGB LED','EF','Three colours in one case.'],['Capacitors','F','Tiny rechargeable buckets. They smooth out dips when a motor starts.'],['Diodes','F','One-way valves. Put one across a motor or relay to absorb the kick when it switches off.'],['Transistors','F','Electronic switches. A small signal turns on a bigger load.']]],
  ['Inputs',[['Push buttons','EF','On while pressed.'],['Potentiometer','EF','A knob that gives a voltage.'],['Joystick','EF','Two knobs and a button in one. The natural remote control for a rover.'],['Tilt switch','E','A ball inside closes the contact when it leans.'],['Photoresistor','EF','Resistance drops in bright light.'],['Thermistor','EF','Resistance changes with temperature.'],['DHT11','EF','Temperature and humidity, already as digital numbers.'],['HC-SR04','EF','Distance by sound.'],['PIR motion sensor','F','The white dome. It sees warm things move, like people.'],['MPU6050','F','Measures tilt and rotation. Balancing robots and drones depend on this kind of sensor.'],['IR receiver','EF','Listens to a remote control.']]],
  ['Movement',[['SG90 servo','EF','Goes to an angle and holds. Arms, grippers, steering.'],['DC motor','EF','Spins freely. Wheels and fans.'],['Stepper and ULN2003 driver','EF','Turns in tiny exact steps. The same idea moves a 3D printer.'],['L293D','EF','Drives motors in both directions.'],['Relay','EF','A switch moved by a magnet. Keep it to low-voltage batteries while learning, not wall power.']]],
- ['Displays and sound',[['LCD1602','EF','Two lines of 16 characters.'],['7-segment displays','EF','Digits like an old alarm clock, one or four wide.'],['8×8 LED matrix','F','64 dots for icons and scrolling text.'],['LED bar','F','Ten lights in a row, good for a level meter.'],['LEDPixel module','F','Colour lights in a chain, all run from one pin.'],['Buzzers','EF','Active ones beep on their own. Passive ones play the note you send.'],['Speaker and audio module','F','Plays real sound files from the memory card.'],['Camera','F','Already on the ESP32 board. Streams over Wi-Fi.'],['74HC595','EF','Turns 3 pins into 8. Handy when you run out.']]]
+ ['Displays and sound',[['LCD1602','EF','Two lines of 16 characters.'],['7-segment displays','EF','Digits like an old alarm clock, one or four wide.'],['8×8 LED matrix','F','64 dots for icons and scrolling text.'],['LED bar','F','Ten lights in a row, good for a level meter.'],['LEDPixel module','F','Colour lights in a chain, all run from one pin.'],['Buzzers','EF','Active ones beep on their own. Passive ones play the note you send.'],['Speaker and audio module','F','Plays real sound files from the memory card.'],['Camera','F','Already on the ESP32 board. Streams over Wi-Fi.'],['74HC595','EF','Turns 3 pins into 8. Handy when you run out.']]],
+ ['Next on the bench',[['Gear motors with wheels','N','Yellow motors with gears inside, strong enough to move a rover.'],['Swivel wheel','N','The free third wheel under a two-wheel rover.'],['Battery pack','N','Motors drain a 9V block in no time. Four AA cells in a holder last far longer.'],['Raspberry Pi Pico 2 W','N','A small, cheap board you program in Python. Same 3.3V care as the ESP32.'],['Raspberry Pi 4 or 5','N','A full Linux computer with pins. For cameras, AI and anything with a screen.'],['MG996R servo','N','The bigger servo with metal gears, for the base of an arm.'],['Digital calipers','N','Measures to a tenth of a millimetre or better. You cannot design a part that fits without one.'],['M3 screws and heat-set inserts','N','Metal threads you melt into a print, so you can take it apart again and again.']]],
+ ['Plastics for the printer',[['PLA','P','Easiest to print, stiff, good for almost everything indoors. Softens near 57 °C.'],['PETG','P','Bends before it breaks and takes more heat, about 69 °C. Good for robot parts.'],['ASA','P','For outdoors and hot cars, up to about 100 °C. Needs an enclosed printer and fresh air.'],['TPU','P','Rubbery. Tyres, bumpers and feet.']]]
 ];
+/* ---------- Next boards ---------- */
+Object.assign(INFO,{pir:['PIR motion sensor','The white dome. It notices warm things moving, such as a person, and raises its OUT pin.','It gives a robot or a camera a reason to wake up. Yours came in the Freenove kit.'],
+ ledy:['Yellow LED','Same part as the red LED in another colour. Long leg is plus.','A second colour lets a project say two different things.'],
+ ledg:['Green LED','Same part as the red LED in another colour. Long leg is plus.','Green for go, red for stop. People read it without being told.']});
+Object.assign(NAMES,{pir:'PIR',ledy:'Yellow LED',ledg:'Green LED'});
+BUILDS.push(
+{id:'pblink',mcu:'pico',py:1,name:'Hello, Python',src:'Raspberry Pi pico-micropython-examples, blink',time:'20 min',
+ sum:'Same blink, new language. See how much shorter it gets.',
+ idea:'The Pico can run MicroPython. There is no setup() or loop(): the script runs from top to bottom, and while True makes it repeat. Indentation decides what belongs inside the loop.',
+ tray:[],steps:[],
+ g:{mode:{o:['Pin.IN','Pin.OUT'],a:'Pin.OUT',h:'Pin.IN makes the pin listen. The light needs a pin that drives.'},
+    act:{o:['led.on()','led.toggle()'],a:'led.toggle()',h:'led.on() only ever switches it on. It has to flip each time round.'},
+    s:{o:['0.5','500'],a:'0.5',h:'MicroPython sleep counts in seconds, not milliseconds. 500 is over eight minutes.'}},
+ code:[['from machine import Pin\nfrom time import sleep','machine is the library for the pins. In Python you import only what you need.'],
+  ['\nled = Pin("LED", {{mode}})','On the Pico 2 W the small light hangs off the Wi-Fi chip, so you ask for it by name instead of by number.'],
+  ['\nwhile True:\n    {{act}}\n    sleep({{s}})','The two indented lines are inside the loop. No braces and no semicolons.']],
+ run(io,g,s){if(g.mode!='Pin.OUT')return;const k=Math.floor(io.t/+g.s);io.out('LED',g.act=='led.on()'||k%2==0)},
+ goals:[['The light blinks',r=>{if(r.L>.5)r.s.a=1;else if(r.s.a)r.s.b=1;return r.s.b&&r.L>.5}]],
+ more:'Type print("hello") in the Shell at the bottom of Thonny. The Pico answers straight away, with no upload.',
+ real:['Hold BOOTSEL while plugging in the USB cable. The Pico shows up as a drive, and Thonny can install MicroPython on it.','Save the script on the Pico as main.py and it runs by itself on power up.','Not in your kits. If you buy one, get the version with headers already soldered, marked H or WH.']},
+
+{id:'pservo',mcu:'pico',py:1,bb:1,name:'Aim a servo by hand',src:'Our build, on the maker\'s pinout and PWM example',time:'30 min',mods:['servo'],
+ sum:'A knob goes in, an angle comes out. This is how you move a robot arm by hand.',
+ idea:'read_u16() turns the knob voltage into 0 to 65535. The servo wants a pulse of 0.5 to 2.5 ms, which is 1638 to 8192 out of 65535 at 50 pulses a second. The whole job is rescaling one range to the other.',
+ tray:['servo','pot'],
+ steps:[
+  P('servo',null,'Set the servo on the bench.'),
+  W('p:5V','B+2',RED,'VBUS (5V) to the bottom + rail.','VBUS is the 5V straight from the USB cable. The servo needs it. The rails on a bare breadboard are empty until you feed them.'),
+  W('p:GND','B-4',BLK,'GND to the bottom − rail.','The shared zero.'),
+  W('s:vcc','B+8',RED,'Servo red to the + rail.','Motor power comes from 5V, never from a signal pin.'),
+  W('s:gnd','B-9',BLK,'Servo brown to the − rail.','Same zero as the board, or the signal means nothing.'),
+  W('s:sig','p:15',ORG,'Servo orange to GP15.','Any GP pin on the Pico can make this pulse.'),
+  P('pot',['c14','c16','c18'],'Put the knob in columns 14, 16 and 18.'),
+  W('p:3V3','a14',RED,'3.3V to column 14.','Feed the knob 3.3V, not 5V. Its output goes to a pin.'),
+  W('a18','B-18',BLK,'Column 18 to the − rail.','The other end of the knob sits at 0V.'),
+  W('p:26','a16',BLU,'GP26 to the middle leg, column 16.','Only GP26, 27 and 28 can measure a voltage.')],
+ g:{f:{o:['5','50','1000'],a:'50',h:'Servos expect 50 pulses a second.'},
+    hi:{o:['8192','65535'],a:'8192',h:'65535 is a pulse that never ends. 2.5 ms out of 20 ms is 8192.'}},
+ code:[['from machine import Pin, PWM, ADC\nfrom time import sleep','PWM makes pulses. ADC measures voltages.'],
+  ['\nknob = ADC(26)\nservo = PWM(Pin(15))\nservo.freq({{f}})','One input, one output, and how many pulses a second to send.'],
+  ['\nLOW = 1638      # 0.5 ms, 0 degrees\nHIGH = {{hi}}   # 2.5 ms, 180 degrees','Names for the two ends, so the maths below reads like a sentence.'],
+  ['\nwhile True:\n    turn = knob.read_u16() / 65535\n    servo.duty_u16(int(LOW + turn * (HIGH - LOW)))\n    sleep(0.02)','turn runs from 0 to 1. Zero gives LOW, one gives HIGH, and half lands in the middle.']],
+ run(io,g){const t=1-0,k=io.analog('26'),d=1638+k*(+g.hi-1638);if(g.f=='50'&&d<=8400)io.servo('15',Math.max(0,Math.min(180,(d-1638)/6554*180)))},
+ ctl:['knob'],
+ goals:[['Turn it all the way one way',r=>r.s.mv&&r.servo<15||(r.servo>20&&(r.s.mv=1),false)],['And all the way back',r=>r.servo>165]],
+ more:'Record knob positions into a list, then play them back. That is how some robot arms are taught.',
+ real:['Two or more servos need their own 5V supply. Join its GND to the Pico GND.','If the servo shakes at rest, average a few knob readings before you use them.']},
+
+{id:'ppark',mcu:'pico',py:1,bb:1,name:'Parking sensor',src:'Our build, same divider as the ESP32 one',time:'45 min',mods:['sonar'],
+ sum:'The light blinks faster as you get closer, like the beeps in a car.',
+ idea:'A robot runs the same three lines forever: sense, decide, act. Here it measures, turns distance into a wait, then blinks.',
+ tray:['sonar','r1k','r1k','r1k','led','r220'],
+ steps:[
+  P('sonar',null,'Stand the distance sensor on the bench.'),
+  W('p:5V','B+2',RED,'VBUS (5V) to the bottom + rail.','The sensor is a 5V part.'),
+  W('p:GND','B-4',BLK,'GND to the bottom − rail.','The shared zero.'),
+  W('u:vcc','B+7',RED,'VCC to the + rail.','Power for the sensor.'),
+  W('u:gnd','B-8',BLK,'Gnd to the − rail.','And back.'),
+  W('u:trig','p:14',BLU,'Trig to GP14.','3.3V going into a 5V sensor is fine.'),
+  W('u:echo','a9',GRN,'Echo to column 9, not to the board.','Echo comes back at 5V, and Pico pins are 3.3V.'),
+  P('r1k',['c9','c13'],'First 1 kΩ, columns 9 to 13.'),
+  P('r1k',['e13','e17'],'Second 1 kΩ, columns 13 to 17.'),
+  P('r1k',['c17','c21'],'Third 1 kΩ, columns 17 to 21.'),
+  W('a21','B-21',BLK,'Column 21 to the − rail.','The chain ends at 0V.'),
+  W('a13','p:15',YEL,'Column 13 to GP15.','Two thirds of 5V is 3.3V.'),
+  W('p:16','j3',WHT,'GP16 to column 3, top half.','The light gets its own pin.'),
+  P('r220',['h3','h7'],'220 Ω in columns 3 and 7, top half.'),
+  P('led',['g7','g8'],'LED with the long leg in column 7, short leg in column 8.'),
+  W('j8','p:GND4',BLK,'Column 8 to a GND pin.','Every GND pin on the board is the same point, so use whichever is close.')],
+ g:{half:{o:['1','2'],a:'2',h:'The sound goes there and back, so the distance is half of the trip.'},
+    w:{o:['cm / 200','200 / cm'],a:'cm / 200',h:'Closer has to mean a shorter wait. 200 / cm gets longer as you get closer.'}},
+ code:[['from machine import Pin, time_pulse_us\nfrom time import sleep, sleep_us\n\ntrig = Pin(14, Pin.OUT)\necho = Pin(15, Pin.IN)\nled = Pin(16, Pin.OUT)','Name the pins once at the top.'],
+  ['\ndef distance():\n    trig.on()\n    sleep_us(10)\n    trig.off()\n    us = time_pulse_us(echo, 1, 30000)\n    return us * 0.0343 / {{half}}','def makes your own command. Sound covers 0.0343 cm every microsecond. If no echo comes back within 30000 microseconds, the answer is negative.'],
+  ['\nwhile True:\n    cm = distance()\n    print(round(cm), "cm")\n    if cm > 0:\n        led.toggle()\n        sleep({{w}})\n    else:\n        led.off()\n        sleep(0.1)','Sense, decide, act. The wait grows with the distance.']],
+ run(io,g,s){io.out('14',false);if(io.t>=(s.nx||0)){const cm=io.sonar('14','15')*2/+g.half;s.cm=cm;io.print(Math.round(cm>0?cm:-1)+' cm');if(cm>0){s.on=!s.on;s.w=g.w=='cm / 200'?cm/200:200/cm;s.nx=io.t+Math.max(.03,s.w)}else{s.on=false;s.nx=io.t+.1}}io.out('16',!!s.on)},
+ ctl:['box'],
+ goals:[['Slow blink with the box far away',r=>r.led>.1&&r.dist>70&&Math.abs(r.p.cm-r.dist)<2&&r.p.w>.3],['Fast blink with the box under 15 cm',r=>r.led>.1&&r.dist<15&&r.p.w<.1]],
+ more:'Swap the LED for the active buzzer from your ELEGOO kit and it sounds like the real thing.',
+ real:['Measure the voltage at column 13 before you connect GP15. It must never pass 3.3V.','The Freenove kit already has the sensor and resistors, so only the Pico itself would be new.']},
+
+{id:'piblink',mcu:'pi',py:1,bb:1,name:'LED from a computer',src:'gpiozero documentation, LED recipe',time:'30 min',
+ sum:'This board is a whole computer that happens to have pins.',
+ idea:'A Raspberry Pi runs Linux, so your script is one program among many. It can see through a camera, run AI and serve a web page. Many robots pair one with a small board that handles the motors.',
+ tray:['led','r220'],
+ steps:[
+  W('p:17','a6',ORG,'GPIO17 to column 6.','GPIO numbers are not the pin positions. GPIO17 is the 11th pin. The command pinout prints a map in the terminal.'),
+  P('r220',['c6','c10'],'220 Ω in columns 6 and 10.','A Pi pin should give 16 mA at most. This keeps it near 5.'),
+  P('led',['d10','d11'],'LED with the long leg in column 10, short leg in column 11.'),
+  W('a11','p:GND2',BLK,'Column 11 to a GND pin.','Close the loop.')],
+ g:{pin:{o:['11','17'],a:'17',h:'gpiozero uses GPIO numbers. The wire is on GPIO17, which sits at position 11.'},
+    end:{o:['pause()','exit()'],a:'pause()',h:'With exit() the program ends at once, and gpiozero switches the pin off as it leaves.'}},
+ code:[['from gpiozero import LED\nfrom signal import pause','gpiozero is the friendly pin library for the Pi.'],
+  ['\nred = LED({{pin}})','One line makes the pin an output and gives it a name.'],
+  ['\nred.blink()','Blinks in the background, one second on and one second off. Your program is free to do other things.'],
+  ['\n{{end}}','Waits forever so the program stays alive.']],
+ run(io,g){if(g.end=='pause()')io.out(g.pin,io.t%2<1);else if(io.every(100))io.print('$')},
+ goals:[['The LED blinks',r=>{if(r.led>.2)r.s.a=1;else if(r.s.a)r.s.b=1;return r.s.b&&r.led>.2}]],
+ more:'Change red.blink() to red.blink(0.1, 0.9) for a heartbeat.',
+ real:['Shut the Pi down from its menu before pulling the power, or the memory card can get corrupted.','Pi pins have no protection. 5V on any GPIO can end the whole computer, so check every wire twice.','Not in your kits. A Pi also needs a power supply, a memory card and female to male jumpers.']},
+
+{id:'pimotion',mcu:'pi',py:1,bb:1,name:'Motion alarm',src:'gpiozero documentation, motion sensor example',time:'40 min',mods:['pir'],
+ sum:'Do something the moment a person walks by, with no loop to write.',
+ idea:'Instead of asking "anyone there?" over and over, you tell the library what to run when it happens. These are called events, and phones and websites work the same way.',
+ tray:['pir','led','r220'],
+ steps:[
+  P('pir',null,'Set the motion sensor on the bench.'),
+  W('i:vcc','p:5V',RED,'VCC to 5V.','This sensor runs on 5V but answers at 3.3V, so its output is safe for the Pi.'),
+  W('i:gnd','p:GND',BLK,'GND to GND.','Shared zero.'),
+  W('i:out','p:4',GRN,'OUT to GPIO4.','Goes to 3.3V when something warm moves.'),
+  W('p:16','a14',ORG,'GPIO16 to column 14.','The light gets its own pin.'),
+  P('r220',['c14','c18'],'220 Ω in columns 14 and 18.'),
+  P('led',['d18','d19'],'LED with the long leg in column 18, short leg in column 19.'),
+  W('a19','p:GND5',BLK,'Column 19 to a GND pin.','Close the loop.')],
+ g:{call:{o:['led.on','led.on()'],a:'led.on',h:'With the brackets, Python runs it once right now and keeps nothing. Without them you hand over the action itself.'},
+    off:{o:['when_motion','when_no_motion'],a:'when_no_motion',h:'Both lines set when_motion, so the second one replaces the first and the light never comes on.'}},
+ code:[['from gpiozero import MotionSensor, LED\nfrom signal import pause\n\npir = MotionSensor(4)\nled = LED(16)','One sensor, one light.'],
+  ['\npir.when_motion = {{call}}','Hand the action to the library. It runs it when motion starts.'],
+  ['pir.{{off}} = led.off','And this one when things go quiet.'],
+  ['\npause()','Nothing left to do but wait.']],
+ run(io,g,s){const m=io.read('4');if(io.t<.4){io.out('16',g.call=='led.on()');s.o=g.call=='led.on()';return}
+  if(m&&!s.m&&g.off=='when_no_motion'&&g.call=='led.on')s.o=true;if(m&&!s.m&&g.off=='when_motion')s.o=false;if(!m&&s.m&&g.off=='when_no_motion')s.o=false;s.m=m;io.out('16',!!s.o)},
+ ctl:['walk'],
+ goals:[['Someone walks by and the light comes on',r=>{if(!r.walk&&r.led<.1&&r.t>.6)r.s.q=1;return r.s.q&&r.walk&&r.led>.2}],['It goes dark when they are gone',r=>r.s.q&&r.led<.1&&!r.walk&&(r.s.z||0)?true:(r.walk&&r.led>.2&&(r.s.z=1),false)]],
+ more:'Point a camera module at the door and take a photo in when_motion instead. That is a security camera.',
+ real:['Give the sensor about a minute to settle after power up.','The two small orange screws on the real sensor set how far it sees and how long it stays on.','Check the labels under the dome. Makers put VCC, OUT and GND in different orders.']}
+);
+/* ---------- Boards: pin rows in physical order ----------
+ row: n names, x first pin, dx pitch, y offset, up label above the holes, gap [after index, extra px] */
+const BOARDS={
+ uno:{VL:5,led:'13',lim:.042,say:40,h:164,py:0,label:'UNO R3',rows:[
+  {n:['AREF','GND','13','12','11','10','9','8','7','6','5','4','3','2','1','0'],x:112,dx:16,y:16,gap:[7,9]},
+  {n:['IOREF','RST','3V3','5V','GND2','GND3','VIN','A0','A1','A2','A3','A4','A5'],x:158,dx:16,y:146,up:1,gap:[6,16]}]},
+ esp:{VL:3.3,led:'2',lim:.042,say:40,h:128,py:0,pre:'GPIO ',label:'ESP32-S3',rows:[
+  {n:['TX','RX','1','2','42','41','40','39','38','37','36','35','0','45','48','47','21','20','19','GND'],x:22,dx:18.7,y:15},
+  {n:['3V3','EN','4','5','6','7','15','16','17','18','8','3','46','9','10','11','12','13','14','5V'],x:22,dx:18.7,y:110,up:1}]},
+ pico:{VL:3.3,led:'LED',lim:.016,say:12,h:128,py:1,pre:'GP',label:'Pico',rows:[
+  {n:['5V','VSYS','GND','3VEN','3V3','VREF','28','GND2','27','26','RUN','22','GND3','21','20','19','18','GND4','17','16'],x:22,dx:18.7,y:15},
+  {n:['0','1','GND5','2','3','4','5','GND6','6','7','8','9','GND7','10','11','12','13','GND8','14','15'],x:22,dx:18.7,y:110,up:1}]},
+ pi:{VL:3.3,led:'',lim:.02,say:16,h:166,py:1,pre:'GPIO',label:'Raspberry Pi',rows:[
+  {n:['5V','5V2','GND','14','15','18','GND2','23','24','GND3','25','8','7','ID1','GND4','12','GND5','16','20','21'],x:22,dx:18.7,y:36,up:1},
+  {n:['3V3','2','3','4','GND6','17','27','22','3V32','10','9','11','GND7','ID0','5','6','13','19','26','GND8'],x:22,dx:18.7,y:55}]}
+};
+const pinXY={};for(const b in BOARDS){pinXY[b]={};for(const r of BOARDS[b].rows)r.n.forEach((n,i)=>pinXY[b][n]={x:r.x+i*r.dx+(r.gap&&i>r.gap[0]?r.gap[1]:0),y:r.y})}
+const pinNames=b=>BOARDS[b].rows.flatMap(r=>r.n);
 
 /* ---------- Geometry ---------- */
 const HP=17,CX=c=>21+(c-1)*HP,ROWS='jihgfedcba',RY=[54,69,84,99,114,144,159,174,189,204];
-const NC=22,UNO_T=['','','AREF','GND','13','12','11','10','9','8','7','6','5','4','3','2','1','0'],UNO_B=['IOREF','RST','3V3','5V','GND2','GND3','VIN','A0','A1','A2','A3','A4','A5'];
-const ESP_T=['TX','RX','1','2','42','41','40','39','38','37','36','35','0','45','48','47','21','20','19','GND'],ESP_B=['3V3','EN','4','5','6','7','15','16','17','18','8','3','46','9','10','11','12','13','14','5V'];
-const MODS={servo:{w:118,p:[['s:gnd','brown −'],['s:vcc','red 5V'],['s:sig','orange signal']]},sonar:{w:138,p:[['u:vcc','VCC'],['u:trig','Trig'],['u:echo','Echo'],['u:gnd','Gnd']]},motor:{w:96,p:[['m:a','wire 1'],['m:b','wire 2']]}};
+const NC=22;
+const MODS={servo:{w:118,p:[['s:gnd','brown −'],['s:vcc','red 5V'],['s:sig','orange signal']]},sonar:{w:138,p:[['u:vcc','VCC'],['u:trig','Trig'],['u:echo','Echo'],['u:gnd','Gnd']]},motor:{w:96,p:[['m:a','wire 1'],['m:b','wire 2']]},pir:{w:104,p:[['i:vcc','VCC'],['i:out','OUT'],['i:gnd','GND']]}};
 /* hole id -> strip id. Holes in one strip are one piece of metal */
-const base=h=>/^[TB][+-]/.test(h)?h.slice(0,2):/^[a-e]\d/.test(h)?'L'+h.slice(1):/^[f-j]\d/.test(h)?'U'+h.slice(1):h.startsWith('p:GND')?'GND':h;
-const nice=h=>{const b=base(h);if(b=='GND')return'GND';if(/^[TB][+-]/.test(h))return(h[0]=='T'?'top ':'bottom ')+(h[1]=='+'?'+ rail':'− rail');if(h.startsWith('p:')){const n=h.slice(2);return n=='5V'?'5V':n=='3V3'?'3.3V':(B?.mcu=='esp'&&/^\d/.test(n)?'GPIO ':'pin ')+n}
+const base=h=>/^[TB][+-]/.test(h)?h.slice(0,2):/^[a-e]\d/.test(h)?'L'+h.slice(1):/^[f-j]\d/.test(h)?'U'+h.slice(1):h.startsWith('p:GND')?'GND':h.replace(/^p:(5V|3V3)\d$/,'p:$1');
+const nice=h=>{const b=base(h);if(b=='GND')return'GND';if(/^[TB][+-]/.test(h))return(h[0]=='T'?'top ':'bottom ')+(h[1]=='+'?'+ rail':'− rail');if(h.startsWith('p:')){const n=b.slice(2);return n=='5V'?'5V':n=='3V3'?'3.3V':(/^\d/.test(n)&&BOARDS[B?.mcu]?.pre||'pin ')+n}
  for(const m in MODS)for(const[p,l]of MODS[m].p)if(p==h)return NAMES[m]+' '+l;return'column '+h.slice(1)+', hole '+h[0]};
 
+const isLed=k=>/^led/.test(k),VF={led:1.9,ledy:2,ledg:2.1};
 /* Legs for a part dropped with leg 1 on hole h. null = does not fit */
 function legs(kind,h,flip,vert){
  if(MODS[kind]||kind=='batt')return[];
  const r=h[0],c=+h.slice(1),i=ROWS.indexOf(r),at=(ii,cc)=>cc>=1&&cc<=NC&&ii>=0&&ii<10?ROWS[ii]+cc:null;let L;
- if(kind=='led')L=flip?[at(i,c+1),at(i,c)]:[at(i,c),at(i,c+1)];
+ if(isLed(kind))L=flip?[at(i,c+1),at(i,c)]:[at(i,c),at(i,c+1)];
  else if(kind[0]=='r'&&kind!='rgb')L=vert?[at(3,c),at(6,c)]:[at(i,c),at(i,c+4)];
  else if(kind=='btn')L=[at(5,c),at(5,c+2),at(4,c),at(4,c+2)];
  else if(kind=='rgb'){L=[0,1,2,3].map(k=>at(i,c+k));if(flip)L.reverse()}
@@ -431,21 +581,23 @@ function wireNets(st,mcu,only){const u=new UF;for(const w of st.wires)u.u(base(w
  if(mcu=='esp'){u.u('T+','p:3V3');u.u('T-','GND');u.u('B+','p:5V');u.u('B-','GND')}
  if(!only)for(const p of st.parts)if(p.kind=='btn'){u.u(base(p.legs[0]),base(p.legs[2]));u.u(base(p.legs[1]),base(p.legs[3]));if(p.down)u.u(base(p.legs[0]),base(p.legs[1]))}
  return u}
+let walk=false;
 const RV={r220:220,r1k:1000,r10k:10000};
 function solve(st,mcu,outs,pulls,knob){
- const u=wireNets(st,mcu),N=x=>u.f(base(x)),has=k=>st.parts.find(p=>p.kind==k&&!p.burnt),VL=mcu=='uno'?5:3.3,G=u.f('GND');
+ const u=wireNets(st,mcu),N=x=>u.f(base(x)),has=k=>st.parts.find(p=>p.kind==k&&!p.burnt),VL=BOARDS[mcu].VL,G=u.f('GND');
  const R=[],S=[],D=[];/* resistors, sources to GND, diodes */
  S.push({n:N('p:5V'),v:5,r:.3,t:'5V'},{n:N('p:3V3'),v:3.3,r:.4,t:'3.3V'});
  for(const k in outs)S.push({n:N('p:'+k),v:outs[k][0]?VL:0,r:25,t:'pin',pin:k});
  for(const k in pulls)R.push([N('p:'+k),N('p:'+(mcu=='uno'?'5V':'3V3')),35000]);
  for(const p of st.parts){if(p.burnt)continue;const L=p.legs.map(N);
   if(RV[p.kind])R.push([L[0],L[1],RV[p.kind],p]);
-  if(p.kind=='led')D.push({a:L[0],k:L[1],vf:1.9,p,i:0});
+  if(isLed(p.kind))D.push({a:L[0],k:L[1],vf:VF[p.kind],p,i:0});
   if(p.kind=='rgb')[[0,1.9],[2,2.8],[3,2.8]].forEach(([q,vf],c)=>D.push({a:L[q],k:L[1],vf,p,c,i:0}));
   if(p.kind=='pot'){R.push([L[0],L[1],50+(1-knob)*1e4],[L[1],L[2],50+knob*1e4])}}
  if(has('servo'))R.push([N('s:vcc'),N('s:gnd'),500]);
  if(has('sonar'))R.push([N('u:vcc'),N('u:gnd'),330]);
  if(has('motor'))R.push([N('m:a'),N('m:b'),20]);
+ if(has('pir'))R.push([N('i:vcc'),N('i:gnd'),5000]);
  const chip=has('l293d'),C=chip?.legs.map(N);let V={},comp;
  const pass=(extra)=>{const src=S.concat(extra),nodes=new Set;R.forEach(e=>{nodes.add(e[0]);nodes.add(e[1])});src.forEach(e=>nodes.add(e.n));D.forEach(e=>{nodes.add(e.a);nodes.add(e.k)});nodes.delete(G);
   const ix=[...nodes],id=new Map(ix.map((n,i)=>[n,i])),n=ix.length;
@@ -464,35 +616,199 @@ function solve(st,mcu,outs,pulls,knob){
   for(const e of S)e.i=e.n==G?e.v/e.r:(e.v-V[e.n])/e.r};
  const volt=n=>V[u.f(base(n))]??0;
  const X=[];if(has('sonar')){pass([]);if(volt('u:vcc')-volt('u:gnd')>4.4)X.push({n:N('u:echo'),v:5,r:100})}
+ if(has('pir')){if(!X.length)pass([]);if(volt('i:vcc')-volt('i:gnd')>4.4)X.push({n:N('i:out'),v:walk?3.3:0,r:1000})}
  pass(X);
  let chipOK=false;
  if(chip){const c=k=>V[C[k-1]]??0,gnd=[4,5,12,13].some(k=>u.f(C[k-1])==G);chipOK=gnd&&c(16)>4.4;
   if(chipOK){for(const[en,i,o]of[[1,2,3],[1,7,6],[9,10,11],[9,15,14]])if(c(en)>1.5)X.push({n:C[o-1],v:c(i)>1.5?Math.max(0,c(8)-1.2):0,r:4});pass(X)}}
  return{u,N,volt,S,D,chip,C,chipOK,G,driven:h=>comp.f(N(h))==comp.f(G)}}
 
+/* ---------- Workshop: mechanics, printing and robots ----------
+ A lab has v (starting controls), init, step(S,dt), draw(S), ctl(S) html, read(S) line, goals [text, S=>bool] */
+const D2=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rng=(k,l,a,b,s,u='')=>`<label class="f">${l} <b id="v-${k}">${L.v[k]}</b>${u}<input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${L.v[k]}"></label>`;
+const seg=(k,l,o)=>`<div class="f sg"><span>${l}</span><div class="seg" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-seg="${k}" data-val="${v}" aria-pressed="${L.v[k]==v}">${t}</button>`).join('')}</div></div>`;
+const act=(k,t,c='')=>`<button data-act="${k}" class="${c}">${t}</button>`;
+const X=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" fill="#1b1c20" ${o}>${s}</text>`,MID='text-anchor="middle"';
+let L=null;
+/* gear outline: n teeth, m px per tooth of radius */
+function gear(cx,cy,n,m,a,c){const r=n*m,h=m*1.9;let d='';for(let i=0;i<n;i++){const t=a+i*2*Math.PI/n,s=Math.PI/n;for(const[k,q]of[[-.52,-h],[-.26,h*.85],[.26,h*.85],[.52,-h]]){const z=t+k*s;d+=(d?'L':'M')+(cx+(r+q)*Math.cos(z)).toFixed(1)+' '+(cy+(r+q)*Math.sin(z)).toFixed(1)}}
+ const mk=[cx+(r*.62)*Math.cos(a),cy+(r*.62)*Math.sin(a)];return`<path d="${d}z" fill="${c}" stroke="#0003"/>${n>9?`<circle cx="${mk[0]}" cy="${mk[1]}" r="${Math.min(5,r*.14)}" fill="#fff"/>`:''}<circle cx="${cx}" cy="${cy}" r="5" fill="#1b1c20"/>`}
+const LABS=[
+{id:'gears',name:'Gears: speed or strength',src:'Our model of a small gear motor, with 10% lost in the teeth',time:'an evening',
+ sum:'One weak motor, three weights. Pick the gears that lift each one.',
+ idea:'A small gear driving a big one trades speed for strength. 10 teeth driving 50 turns five times slower and pushes almost five times harder. First gear and fifth gear in a car are the same trade.',
+ v:{a:24,b:24,w:500},init(S){S.h=0;S.up=0;S.t0=0;S.ang=0;S.done={}},
+ calc(v){const r=v.b/v.a,need=v.w/(r*.9),f=Math.max(0,1-need/200);return{r,need,rpm:300*f/r}},
+ ctl:()=>seg('w','Weight',[[100,'100 g'],[500,'500 g'],[900,'900 g']])+seg('a','Motor gear teeth',[[8,8],[12,12],[24,24]])+seg('b','Drum gear teeth',[[24,24],[40,40],[60,60]])+`<div class="row">${act('go','Lift','big')}</div>`,
+ act(S){S.h=0;S.up=1;S.T=0;S.res=''},set(S){S.h=0;S.up=0;S.res=''},
+ step(S,dt){if(!S.up)return;const c=this.calc(S.v),cm=c.rpm/60*2*Math.PI*dt;S.T+=dt;S.h+=cm;S.ang+=c.rpm/60*2*Math.PI*dt;
+  if(c.rpm<=0&&S.T>.6){S.up=0;S.res='Stalled. The motor needs to push '+Math.round(c.need)+' g and can only push 200.'}
+  if(S.h>=10){S.h=10;S.up=0;S.last=S.T;S.done[S.v.w]=S.T;S.res=`Up in ${S.T.toFixed(1)} seconds.`}},
+ read(S){const c=this.calc(S.v);return S.res||`Ratio ${c.r.toFixed(1)} to 1. The motor has to push ${Math.round(c.need)} g of its 200 g.`},
+ goals:[['Lift 500 g to the top',S=>S.done[500]],['Lift 900 g',S=>S.done[900]],['Lift 100 g in under 1 second',S=>S.done[100]<1]],
+ draw(S){const m=1.5,v=S.v,cy=112,bx=262,ax=bx-(v.a+v.b)*m,ra=-S.ang*v.b/v.a+Math.PI/v.a*(v.a%2?0:1),top=360-S.h*17,wd={100:30,500:46,900:60}[v.w];
+  return`<rect x="22" y="${cy-9}" width="356" height="18" rx="9" fill="#8a6a3b"/><rect x="${ax-24}" y="${cy-24}" width="48" height="48" rx="8" fill="#b9c0c6" stroke="#8d9298" stroke-width="2"/>${gear(bx,cy,v.b,m,S.ang,'#2366e8')}${gear(ax,cy,v.a,m,ra,'#e23b2e')}<circle cx="${bx}" cy="${cy}" r="17" fill="#f7f6f1" stroke="#1b1c20" stroke-width="2"/>
+  <path d="M${bx+17} ${cy}V${top-wd}" stroke="#1b1c20" stroke-width="3"/><path d="M${bx+17-wd/2} ${top}l5 ${-wd}h${wd-10}l5 ${wd}z" fill="#34363d"/><text x="${bx+17}" y="${top-wd/2+5}" fill="#fff" font-size="${wd>40?13:10}" font-weight="800" ${MID}>${v.w}</text>
+  <path d="M170 190h60M170 360h60" stroke="#1b1c20" stroke-width="2" stroke-dasharray="5 5"/>${X(165,194,'Top','text-anchor="end"')}${X(165,364,'Floor','text-anchor="end"')}<path d="M10 368H390" stroke="#1b1c20" stroke-width="4"/>${X(ax,cy+v.a*m+26<cy+42?cy+42:cy+v.a*m+26,'Motor',MID)}`},
+ more:'Two pairs of gears in a row multiply. 5 to 1 followed by 5 to 1 gives 25 to 1 in a small space.',
+ real:['The yellow motors sold for robot cars already have gears inside, often 48 to 1.','Print both gears with the same module, which is the tooth size, or they will not mesh. 1 mm or larger prints well.','Leave a hair of space between the gears. Pushed tight together they bind.']},
+
+{id:'torque',name:'How strong is a servo?',src:'SG90 datasheet: 1.8 kg·cm at 4.8V',time:'30 min',
+ sum:'Find out what your blue servo can hold before you print an arm for it.',
+ idea:'Torque is weight times distance. The SG90 is rated 1.8 kg·cm, so it stalls holding 1.8 kg at 1 cm, or 180 g at 10 cm. Stay under half of that and it will last.',
+ v:{l:10,w:150},init(S){S.a=0;S.tr=0},
+ ctl:()=>rng('l','Arm length',2,20,1,' cm')+rng('w','Weight',10,400,10,' g'),
+ step(S,dt){const q=S.v.l*S.v.w/1000;S.q=q;const want=q>1.8?-42:0;S.a+=(want-S.a)*Math.min(1,dt*5);S.T=(S.T||0)+dt;if(S.k!=q){S.k=q;S.T=0}},
+ read:S=>{const q=S.v.l*S.v.w/1000;return`${S.v.l} cm × ${S.v.w} g = ${q.toFixed(2)} kg·cm. `+(q>1.8?'Stalled. It hums, gets hot and burns out if you leave it.':q>.9?'It holds, but it is working too hard to last.':'Safe. Plenty in reserve.')},
+ goals:[['Hold 100 g safely',S=>S.T>.5&&S.v.w>=100&&S.q<=.9],['Reach 15 cm or more safely',S=>S.T>.5&&S.v.l>=15&&S.q<=.9],['Make it stall, so you know the limit',S=>S.T>.5&&S.q>1.8]],
+ draw(S){const px=130,py=170,l=S.v.l*11,sh=S.q>1.8?Math.sin(performance.now()/18)*.8:0,a=-(S.a+sh)*D2,x=px+l*Math.cos(a),y=py+l*Math.sin(a),s=16+S.v.w*.07,q=clamp(S.q/2.4,0,1)*340,c=S.q>1.8?'#e23b2e':S.q>.9?'#ef7d1a':'#16814a';
+  return`<rect x="40" y="${py-26}" width="106" height="56" rx="6" fill="#2b66e6"/><rect x="26" y="${py-6}" width="134" height="9" fill="#1b4fc4"/><text x="80" y="${py+20}" fill="#fff" font-size="14" font-weight="800" ${MID}>SG90</text><rect x="52" y="${py+30}" width="82" height="130" fill="#8a6a3b"/><path d="M10 330H390" stroke="#1b1c20" stroke-width="4"/>
+  <path d="M${px} ${py}L${x} ${y}" stroke="#1b1c20" stroke-width="17" stroke-linecap="round"/><path d="M${px} ${py}L${x} ${y}" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="6" fill="#1b1c20"/><path d="M${x} ${y}v24" stroke="#1b1c20" stroke-width="3"/><rect x="${x-s/2}" y="${y+22}" width="${s}" height="${s}" rx="4" fill="#34363d"/>
+  <path d="M${px} ${py-44}H${px+l}M${px} ${py-50}v12M${px+l} ${py-50}v12" stroke="#1b1c20" stroke-width="2"/>${X(px+l/2,py-52,S.v.l+' cm',MID)}
+  <rect x="30" y="48" width="340" height="20" rx="6" fill="#fff"/><rect x="30" y="48" width="${q}" height="20" rx="6" fill="${c}"/><path d="M157.5 42v32M285 42v32" stroke="#1b1c20" stroke-width="3"/>${X(157.5,36,'Half: 0.9',MID)}${X(285,36,'Stall: 1.8',MID)}`},
+ more:'The arm itself has weight too, and it counts at half its length. That is why robot arms get thinner toward the hand.',
+ real:['Test it: screw the horn on, hang a small bag of coins at a measured distance and watch where it starts to sag.','A metal gear MG996R is the usual next size up when the SG90 is not enough.','Put the heavy servo at the base and light ones at the end.']},
+
+{id:'print',name:'Print a bracket that holds',src:'Heat figures from the Bambu Lab filament guide. Load figures are our own rough ones',time:'2 hours of printing',
+ sum:'Shaft too tight, layers snapping, melted in the car. Get those out of the way here.',
+ idea:'A print is a stack of layers, and it splits between layers more easily than it breaks along them. Lay the part so the load runs along the lines, not across them.',
+ v:{o:'up',c:0,m:'PLA',w:2},init(S){S.t=null;S.ok={};S.res=''},
+ ctl:()=>seg('o','On the printer',[['up','Upright'],['side','On its side']])+rng('c','Gap each side of the shaft',0,.5,.05,' mm')+seg('w','Walls',[[2,2],[4,4],[6,6]])+seg('m','Plastic',[['PLA','PLA'],['PETG','PETG'],['ASA','ASA']])+`<div class="row">${act('fit','Fit the shaft')}${act('load','Hang 8 kg')}${act('heat','60 °C car')}</div>`,
+ hold:v=>({2:6,4:11,6:15})[v.w]*(v.o=='up'?.5:1),hdt:{PLA:57,PETG:69,ASA:100},
+ set(S){S.t=null;S.ok={};S.res=''},
+ act(S,k){S.t=k;S.T=0;const v=S.v;let ok;if(k=='fit'){ok=v.c>=.2&&v.c<=.35;S.res=v.c<.1?'Too tight. It has to be hammered in and will never turn. That is good for a press fit, not a pivot.':v.c<.2?'It slides in but drags when it turns.':v.c<=.35?'Spins freely with no wobble.':'It fits, but it rattles. A robot joint would be sloppy.'}
+  if(k=='load'){ok=this.hold(v)>=8;S.res=ok?`Holds. This one gives up near ${this.hold(v)} kg.`:v.o=='up'?`Snapped at about ${this.hold(v)} kg, split between two layers.`:`Bent and broke at about ${this.hold(v)} kg. It needs thicker walls.`}
+  if(k=='heat'){ok=this.hdt[v.m]>60;S.res=ok?`Still straight. ${v.m} starts to soften near ${this.hdt[v.m]} °C.`:`Sagged. ${v.m} starts to soften near ${this.hdt[v.m]} °C.`}S.ok[k]=ok},
+ step(S,dt){if(S.t)S.T+=dt},
+ read:S=>S.res||'Change the settings, then run each test on the part.',
+ goals:[['The shaft spins without wobble',S=>S.ok.fit&&S.T>.8],['It holds 8 kg',S=>S.ok.load&&S.T>.8],['The same part also survives a hot car',S=>S.ok.fit&&S.ok.load&&S.ok.heat&&S.T>.8]],
+ draw(S){const v=S.v,c={PLA:'#ffffff',PETG:'#bfe3f2',ASA:'#d9dbe0'}[v.m],T=Math.min(1,(S.T||0)*1.6),br=S.t=='load'&&!S.ok.load,hot=S.t=='heat'&&!S.ok.heat,sag=(hot?26:S.t=='load'?3:0)*T,snap=br&&T>=1;
+  let ln='';if(v.o=='up')for(let y=66;y<262;y+=7)ln+=`M50 ${y}H270`;else for(let k=6;k<=v.w*5;k+=6)ln+=`M${70+k} 66V${250-k}H262M${100-k/2} 66V${220+k/2-8}H262`;
+  const arm=`<path d="M100 ${216}Q190 ${216+sag*.3} 264 ${216+sag}v36Q190 ${252+sag*.3} 66 252V212z" fill="${c}" stroke="#1b1c20" stroke-width="3"/>`,w=`<path d="M66 60h36v164H66z" fill="${c}" stroke="#1b1c20" stroke-width="3"/>`,hy=234+sag*.8;
+  const kg=S.t=='load'?`<g transform="translate(0 ${snap?60:0})"><path d="M236 ${252+sag}v26" stroke="#1b1c20" stroke-width="3"/><rect x="212" y="${276+sag}" width="48" height="44" rx="5" fill="#34363d"/><text x="236" y="${303+sag}" fill="#fff" font-size="14" font-weight="800" ${MID}>8 kg</text></g>`:'';
+  const g=v.c*52,sp=S.t=='fit'?performance.now()/(v.c>=.2?260:v.c>=.1?1400:1e9):0,wob=S.t=='fit'&&v.c>.35?Math.sin(performance.now()/60)*g*.6:0;
+  return`<rect x="40" y="44" width="26" height="270" fill="#8a6a3b"/><path d="M10 360H390" stroke="#1b1c20" stroke-width="4"/>${snap?w:''}<g transform="${snap?'translate(8 60) rotate(14 100 230)':''}">${snap?arm:`<path d="M66 60h36v156Q190 ${216+sag*.3} 264 ${216+sag}v36Q190 ${252+sag*.3} 66 252z" fill="${c}" stroke="#1b1c20" stroke-width="3"/>`}<circle cx="236" cy="${hy}" r="9" fill="#ffc62e" stroke="#1b1c20" stroke-width="2.5"/></g><path d="${ln}" clip-path="url(#brc)" stroke="#1b1c20" stroke-opacity=".28" stroke-width="1.6" fill="none" opacity="${snap||sag>4?0:1}"/><clipPath id="brc"><path d="M68 62h32v154h162v34H68z"/></clipPath>${kg}
+  <path opacity="${snap?0:1}" d="M244 ${hy-6}L296 ${108+61}" stroke="#1b1c20" stroke-width="2"/><circle cx="316" cy="108" r="64" fill="${c}" stroke="#1b1c20" stroke-width="3"/><circle cx="316" cy="108" r="${32+g}" fill="#1b1c20"/><g transform="translate(${wob} 0) rotate(${sp*57} 316 108)"><circle cx="316" cy="108" r="32" fill="#c4c9cd"/><path d="M316 108V82" stroke="#5d636a" stroke-width="6" stroke-linecap="round"/></g>${X(316,34,'Shaft hole, close up',MID)}
+  ${X(200,384,v.o=='up'?'Layers run across the arm joint':'Layers run along the arm',MID)}${hot||S.t=='heat'?`<circle cx="352" cy="262" r="26" fill="#ff7a1a"/><text x="352" y="267" fill="#1b1c20" font-size="14" font-weight="800" ${MID}>60°</text>`:''}`},
+ more:'More walls add strength faster than more infill, because the outside of a part carries most of the load.',
+ real:['Print a small test strip first with holes at 0.1, 0.2 and 0.3 mm gap. Your printer and plastic decide the final number.','Start with PLA. Move to PETG for anything warm or knocked about.','Never leave PLA parts on a dashboard. The sun takes it well past 57 °C.','ASA smells and gives off fumes. Print it enclosed, with fresh air in the room.']},
+
+{id:'rover',name:'Steer a two-wheel rover',src:'Our build. The standard mix for two driven wheels',time:'a weekend',
+ sum:'No steering wheel, just two motors. Write the two lines that make it turn.',
+ idea:'Turning comes from one wheel going faster than the other. Add the turn to the left wheel, take it from the right, and it swings right. With no throttle it spins on the spot.',
+ v:{},init(S){Object.assign(S,{x:70,y:330,h:-90,l:0,r:0,jx:0,jy:0,f:0,spin:0,keys:{},trail:[]})},
+ g:{a:{o:['+','-'],a:'+',h:'Pushing right should speed up the left wheel.'},b:{o:['+','-'],a:'-',h:'Pushing right should slow the right wheel. Otherwise both do the same and it never turns.'}},
+ code:[['int left  = throttle {{a}} turn;\nint right = throttle {{b}} turn;','']],
+ flags:[[80,80],[320,70],[205,205]],
+ ctl:()=>`<pre class="c">${gapHTML('int left  = throttle {{a}} turn;\nint right = throttle {{b}} turn;')}</pre>`,
+ step(S,dt){const k=S.keys;let x=S.jx,y=S.jy;if(k.l||k.r||k.u||k.d){x=(k.r?1:0)-(k.l?1:0);y=(k.u?1:0)-(k.d?1:0);S.jk=1}else if(S.jk){S.jk=0;x=y=0}S.dx=x;S.dy=y;
+  const g=st.g,on=g.a&&g.b,p=(s)=>s=='+'?1:-1,tl=on?clamp(y+p(g.a)*x*.6,-1,1):0,tr=on?clamp(y+p(g.b)*x*.6,-1,1):0;S.need=!on&&(x||y);
+  S.l+=(tl-S.l)*Math.min(1,dt*8);S.r+=(tr-S.r)*Math.min(1,dt*8);const v=(S.l+S.r)/2*95,w=(S.l-S.r)*150;S.h+=w*dt;S.x=clamp(S.x+Math.cos(S.h*D2)*v*dt,24,376);S.y=clamp(S.y+Math.sin(S.h*D2)*v*dt,24,376);
+  if(Math.abs(v)<8&&Math.abs(w)>30)S.spin+=Math.abs(w)*dt;else if(Math.abs(v)>12)S.spin=0;if(S.spin>=350&&g.b=='-'&&g.a=='+')S.spun=1;
+  const F=this.flags[S.f];if(F&&Math.hypot(F[0]-S.x,F[1]-S.y)<26){S.f++;click(880,.12)}
+  const T=S.trail,q=T[T.length-1];if(!q||Math.hypot(q[0]-S.x,q[1]-S.y)>7){T.push([S.x,S.y]);if(T.length>70)T.shift()}},
+ read:S=>S.need?'Nothing happens. Fill both blanks first.':st.g.a&&st.g.a==st.g.b?'Both wheels get the same number, so it only goes straight.':st.g.a=='-'&&st.g.b=='+'?'It steers the wrong way. The signs are swapped.':`Left wheel ${Math.round(S.l*100)}%, right wheel ${Math.round(S.r*100)}%`,
+ goals:[['Drive through the three flags in order',S=>S.f>=3&&st.g.a=='+'&&st.g.b=='-'],['Spin a full circle on the spot',S=>S.spun]],
+ pad:{x:322,y:322,r:52},
+ down(S,p){const d=this.pad;if(Math.hypot(p.x-d.x,p.y-d.y)<d.r+18){S.held=1;this.move(S,p);return true}},
+ move(S,p){if(!S.held)return;const d=this.pad;let x=(p.x-d.x)/d.r,y=(d.y-p.y)/d.r;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}S.jx=Math.abs(x)<.12?0:x;S.jy=Math.abs(y)<.12?0:y},
+ up(S){S.held=0;S.jx=S.jy=0},
+ draw(S){const d=this.pad;return`<path d="M${S.trail.map(q=>q[0].toFixed(0)+' '+q[1].toFixed(0)).join('L')||'0 0'}" fill="none" stroke="#1b1c2033" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>${this.flags.map((f,i)=>`<g opacity="${i<S.f?.3:1}"><circle cx="${f[0]}" cy="${f[1]}" r="22" fill="none" stroke="${i==S.f?'#1f56e0':'#1b1c20'}" stroke-width="${i==S.f?5:2.5}" stroke-dasharray="6 6"/><path d="M${f[0]} ${f[1]+9}v-26l18 8-18 8" fill="#e23b2e" stroke="#1b1c20" stroke-width="2.5"/>${X(f[0]-13,f[1]+6,i+1,MID)}</g>`).join('')}
+  <g transform="translate(${S.x} ${S.y}) rotate(${S.h})"><rect x="-19" y="-24" width="30" height="9" rx="3" fill="#1b1c20"/><rect x="-19" y="15" width="30" height="9" rx="3" fill="#1b1c20"/><rect x="-22" y="-15" width="44" height="30" rx="7" fill="#2366e8"/><rect x="-14" y="-9" width="18" height="18" rx="2" fill="#17181b"/><circle cx="17" cy="-7" r="4.5" fill="#fff"/><circle cx="17" cy="7" r="4.5" fill="#fff"/></g>
+  <circle cx="${d.x}" cy="${d.y}" r="${d.r}" fill="#fff" stroke="#1b1c20" stroke-width="3"/><path d="M${d.x} ${d.y-44}l7 10h-14zM${d.x} ${d.y+44}l7-10h-14zM${d.x-44} ${d.y}l10-7v14zM${d.x+44} ${d.y}l-10-7v14z" fill="#b9b5a8"/><circle cx="${d.x+(S.dx||0)*32}" cy="${d.y-(S.dy||0)*32}" r="21" fill="#1b1c20"/>`},
+ more:'Your kit joystick gives throttle and turn directly, so the same two lines run a real rover.',
+ real:['You already own the motor driver. You need two gear motors with wheels, a third wheel that swivels, and a battery pack.','A 9V block battery sags with two motors. Use a pack made for motors, such as four AA cells.','Join the battery minus to the board GND, or the driver cannot read its signals.','If one wheel runs backwards, swap its two motor wires.']},
+
+{id:'arm',name:'Move a two-joint arm',src:'Our build. The angle maths is the law of cosines',time:'a weekend',
+ sum:'Pick up a bolt with the sliders, then let the maths aim for you.',
+ idea:'You think in positions, but servos only know angles. Turning "put the hand here" into two joint angles is called inverse kinematics, and every robot arm does it.',
+ v:{s:90,e:0},init(S){Object.assign(S,{a:90,b:0,shut:0,got:0,bx:362,by:330,vy:0,ik:0});},
+ ctl:()=>rng('s','Shoulder',0,180,1,'°')+rng('e','Elbow',-90,90,1,'°')+`<div class="row">${act('grip',L.shut?'Open hand':'Close hand','big')}${act('new','New bolt')}</div><p class="q">You can also drag the hand itself.</p>`,
+ act(S,k){if(k=='grip'){S.shut=!S.shut;const h=this.hand(S);if(S.shut&&Math.hypot(h[0]-S.bx,h[1]-S.by)<20){S.got=1;S.byS=!S.ikUse;click(700,.08)}else if(!S.shut)S.got=0;const b=document.querySelector('[data-act=grip]');if(b)b.textContent=S.shut?'Open hand':'Close hand'}else{S.got=0;S.bx=362;S.by=330;S.vy=0;S.in=0;S.ikUse=0;S.shut=0;panel()}},
+ pose(S){const x=200+120*Math.cos(S.a*D2),y=290-120*Math.sin(S.a*D2);return[x,y]},
+ hand(S){const[x,y]=this.pose(S);return[x+100*Math.cos((S.a+S.b)*D2),y-100*Math.sin((S.a+S.b)*D2)]},
+ set(S,k){if(k)S.ikUse=0},
+ step(S,dt){const m=240*dt;S.a+=clamp(S.v.s-S.a,-m,m);S.b+=clamp(S.v.e-S.b,-m,m);
+  if(S.got){[S.bx,S.by]=this.hand(S)}else{const box=S.bx>14&&S.bx<78,fl=box?326:330;if(S.by<fl){S.vy+=700*dt;S.by=Math.min(fl,S.by+S.vy*dt)}else{S.vy=0;if(box&&!S.in){S.in=1;S.drop=1;click(300,.1);if(S.ikUse)S.dropIK=1}}}},
+ read:S=>S.msg&&S.ikDrag?S.msg:`Shoulder servo ${Math.round(S.v.s)}°, elbow servo ${Math.round(S.v.e)+90}°. `+(S.got?'Holding the bolt.':S.in?'In the box.':'The bolt is on the right.'),
+ goals:[['Pick up the bolt',S=>S.got],['Drop it in the box',S=>S.drop],['Do it again by dragging the hand',S=>S.dropIK]],
+ down(S,p){const h=this.hand(S);if(Math.hypot(p.x-h[0],p.y-h[1])<46){S.held=1;S.ikDrag=1;S.ikUse=1;return true}},
+ move(S,p){if(!S.held)return;const x=p.x-200,y=290-Math.min(332,p.y),d=Math.hypot(x,y),cs=clamp((d*d-120*120-100*100)/(2*120*100),0,1);const e=Math.acos(cs)/D2*(x>0?-1:1),s=Math.atan2(y,x)/D2-Math.atan2(100*Math.sin(e*D2),120+100*Math.cos(e*D2))/D2;const s2=s<-90?s+360:s;S.v.s=Math.round(clamp(s2,0,180));S.v.e=Math.round(clamp(e,-90,90));S.msg=d>221?'Too far. The two links together are only so long.':d<155?'Too close. The elbow cannot fold past 90°.':'You move the hand and the maths finds both angles.';syncCtl()},
+ up(S){S.held=0;S.ikDrag=0},
+ draw(S){const[ex,ey]=this.pose(S),[hx,hy]=this.hand(S),t=(S.a+S.b),j=S.shut?5:12;
+  return`<path d="M-20 340H420" stroke="#1b1c20" stroke-width="4"/><path d="M${200-220} 290A220 220 0 0 1 ${200+220} 290" fill="none" stroke="#1b1c20" stroke-opacity=".25" stroke-width="2" stroke-dasharray="5 7"/><rect x="164" y="290" width="72" height="50" rx="5" fill="#8a6a3b"/>
+  <g transform="translate(${S.bx} ${S.by}) rotate(${S.got?-t:0})"><path d="M-9 -7h9v14h-9z" fill="#5d636a"/><path d="M0 -3.5h16v7H0z" fill="#9aa0a6" stroke="#5d636a"/></g>
+  <path d="M200 290L${ex} ${ey}" stroke="#1b1c20" stroke-width="30" stroke-linecap="round"/><path d="M200 290L${ex} ${ey}" stroke="#2366e8" stroke-width="24" stroke-linecap="round"/><path d="M${ex} ${ey}L${hx} ${hy}" stroke="#1b1c20" stroke-width="22" stroke-linecap="round"/><path d="M${ex} ${ey}L${hx} ${hy}" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="200" cy="290" r="8" fill="#fff"/><circle cx="${ex}" cy="${ey}" r="7" fill="#1b1c20"/>
+  <g transform="translate(${hx} ${hy}) rotate(${-t})"><circle r="9" fill="#e23b2e"/><path d="M0 ${-j}l20 0 6 5M0 ${j}l20 0 6 -5" stroke="#e23b2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle r="26" fill="none" class="ring"/></g>
+  <path d="M14 290v48h64v-48" fill="#ffffffb0" stroke="#1b1c20" stroke-width="4"/>${X(46,362,'Box',MID)}`},
+ more:'Add a third servo under the base so the whole arm can turn. Then it reaches anywhere around it.',
+ real:['Build it with three SG90 servos and printed links about 8 cm long. Check the weight in the servo lab first.','Servos need their own 5V supply. Three moving at once can pull well over 1 A.','Set each servo to 90 before you screw the arm on, so it has room both ways.']},
+
+{id:'line',name:'Follow a line without wobbling',src:'Our build. The method is called PD control',time:'a weekend',
+ sum:'Tune two numbers until it runs a fast clean lap. The same idea keeps drones level.',
+ idea:'P steers harder the further off the line it is. Too much and it swings past. D pushes back when the error changes quickly, which calms the swing. Tune P first, then add D.',
+ v:{p:2,d:0,s:1},init(S){this.reset(S)},
+ reset(S){const T=this.track();Object.assign(S,{x:T[0][0],y:T[0][1]+6,h:Math.atan2(T[1][1]-T[0][1],T[1][0]-T[0][0]),i:0,w:0,pe:null,n:0,want:0,nw:0,go:0,T:0,off:0,lap:0,trail:[]})},
+ track(){if(this.t)return this.t;const t=[];for(let i=0;i<400;i++){const a=i/400*2*Math.PI,r=128+26*Math.sin(3*a)+14*Math.cos(2*a);t.push([200+r*Math.cos(a)*1.12,200+r*Math.sin(a)*.98])}return this.t=t},
+ ctl:()=>rng('p','P, how hard to steer',0,10,.5)+rng('d','D, how much to calm it',0,3,.1)+seg('s','Speed',[[1,'Slow'],[2,'Medium'],[3,'Fast']])+`<div class="row">${act('go','Run a lap','big')}</div>`,
+ act(S){this.reset(S);S.go=1;S.res=''},set(S){if(S.go){this.reset(S);S.res='Changed. Run it again.'}},
+ step(S,dt){if(!S.go)return;const V=[0,75,125,185][S.v.s],T=this.track();S.T+=dt;
+  const fx=S.x+Math.cos(S.h)*16,fy=S.y+Math.sin(S.h)*16;let b=1e9,k=S.i;for(let j=-12;j<30;j++){const q=(S.i+j+400)%400,d=Math.hypot(T[q][0]-fx,T[q][1]-fy);if(d<b){b=d;k=q}}
+  if(S.i>340&&k<60)S.lap++;S.i=k;const n=T[(k+1)%400],o=T[k],tx=n[0]-o[0],ty=n[1]-o[1],e=(tx*(fy-o[1])-ty*(fx-o[0]))/Math.hypot(tx,ty);S.e=e;S.n=(S.n||0)+dt;if(S.n>=.025){const q=Math.round(e/2)*2,de=S.pe==null?0:(q-S.pe)/.025;S.pe=q;S.want=S.nw??0;S.nw=clamp(-(S.v.p*.09*q+S.v.d*.09*de*.55),-9,9);S.n=0}
+  const want=S.want||0;S.w+=(want-S.w)*Math.min(1,dt*7);S.h+=S.w*dt;S.x+=Math.cos(S.h)*V*dt;S.y+=Math.sin(S.h)*V*dt;
+  const q=S.trail;if(!q.length||Math.hypot(q[q.length-1][0]-S.x,q[q.length-1][1]-S.y)>5)q.push([S.x,S.y]);S.mx=Math.max(S.mx||0,Math.abs(e));
+  if(b>26){S.go=0;S.res=S.v.p<2?'Lost the line. It hardly steered. Raise P.':S.v.d<.5?'Lost the line. It swung wider each time. Add some D.':'Lost the line. Try a different P, or slow down.'}
+  else if(S.lap){S.go=0;S.done=1;S.best=Math.min(S.best||99,S.T);S.res=`Clean lap in ${S.T.toFixed(1)} seconds.`}},
+ read:S=>S.res||(S.go?`${S.T.toFixed(1)} seconds. ${Math.abs(S.e||0)<4?'On the line.':'Off by '+Math.abs(S.e*.1).toFixed(1)+' cm.'}`:'Pick your numbers and run a lap.'),
+ goals:[['Finish a lap',S=>S.done],['Finish a lap on Fast',S=>S.best<7]],
+ draw(S){const T=this.track(),p=T.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');this.tp??=p;
+  return`<rect x="8" y="8" width="384" height="384" rx="16" fill="#fff"/><path d="M${this.tp}z" fill="none" stroke="#1b1c20" stroke-width="13"/><path d="M${S.trail.map(q=>q[0].toFixed(0)+' '+q[1].toFixed(0)).join('L')||'0 0'}" fill="none" stroke="#e23b2e" stroke-width="3"/><path d="M${T[0][0]-18} ${T[0][1]}h36" stroke="#1f56e0" stroke-width="5"/>
+  <g transform="translate(${S.x} ${S.y}) rotate(${S.h/D2})"><rect x="-17" y="-18" width="22" height="7" rx="2" fill="#1b1c20"/><rect x="-17" y="11" width="22" height="7" rx="2" fill="#1b1c20"/><rect x="-20" y="-11" width="34" height="22" rx="5" fill="#2366e8"/><rect x="12" y="-14" width="7" height="28" rx="2" fill="#159a55"/></g>${X(200,205,S.go||S.T?S.T.toFixed(1)+' s':'Start',MID+' style="font-size:22px"')}`},
+ more:'A drone runs this same loop on tilt instead of a line, hundreds of times a second, once for each way it can lean.',
+ real:['You need a line sensor strip, which is not in your kits. Five sensors work better than two.','Black electrical tape on white card makes a good track.','Write P and D as variables at the top of the sketch, so tuning takes seconds.','Fresh batteries make the motors stronger, so tune again after a charge.']}
+];
+for(const l of LABS){l.mcu='lab';l.lab=1;l.steps=[];l.tray=[]}
+BUILDS.splice(BUILDS.findIndex(b=>b.mcu=='pico'),0,...LABS);
+
+const gapHTML=s=>hl(s).replace(/{{(\w+)}}/g,(_,k)=>`<select data-gap="${k}" aria-label="Fill the blank" class="${st.g[k]?'':'todo'}"><option value="">?</option>${B.g[k].o.map(o=>`<option ${st.g[k]==o?'selected':''}>${esc(o)}</option>`).join('')}</select>`);
+function labOpen(){L={v:{...B.v},met:B.goals.map(()=>false)};B.init(L);labT=0;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(labLoop);if(!save.done[B.id])labIntro()}
+const labIntro=()=>dialog(`<h2>${esc(B.name)}</h2><p>${esc(B.idea)}</p><button class="big" data-do="close">Try it</button>`);
+let labT=0;
+function labLoop(now){if(!B?.lab)return;labT+=Math.min(.1,(now-last)/1000);last=now;if($('#dlg').open)labT=0;while(labT>1/120){labT-=1/120;B.step(L,1/120)}
+ $('#bg').innerHTML=`<rect x="-600" y="-600" width="1600" height="1600" fill="url(#mat)"/>`+B.draw(L);
+ const r=$('#lr'),t=B.read(L);if(r&&r.textContent!=t)r.textContent=t;
+ B.goals.forEach((g,i)=>{if(!L.met[i]&&g[1](L)){L.met[i]=true;click(880,.15);$('#g'+i)?.classList.add('ok');if(L.met.every(Boolean))win()}});raf=requestAnimationFrame(labLoop)}
+const labPanel=()=>`<ul class="goals">${B.goals.map((g,i)=>`<li id="g${i}" class="${L.met[i]?'ok':''}">${g[0]}</li>`).join('')}</ul><p class="hint" id="lr" role="status"></p>${B.ctl()}${save.done[B.id]?`<div class="row">${btn('notes','Build it for real')}</div>`:''}`;
+const syncCtl=()=>{for(const i of document.querySelectorAll('[data-k]')){i.value=L.v[i.dataset.k];$('#v-'+i.dataset.k).textContent=L.v[i.dataset.k]}};
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(k&&B?.lab){L.v[k]=+e.target.value;$('#v-'+k).textContent=L.v[k];B.set?.(L,k)}});
+document.addEventListener('click',e=>{if(!B?.lab)return;const s=e.target.closest('[data-seg]'),a=e.target.closest('[data-act]');
+ if(s){const k=s.dataset.seg,v=s.dataset.val;L.v[k]=isNaN(+v)?v:+v;for(const b of s.parentNode.children)b.setAttribute('aria-pressed',b==s);B.set?.(L,k);click(330)}if(a){B.act(L,a.dataset.act);click(440)}});
+const KEYS={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d'};
+for(const t of['keydown','keyup'])addEventListener(t,e=>{const k=KEYS[e.key];if(k&&L?.keys&&B?.lab&&!$('#dlg').open&&!/SELECT/.test(e.target.tagName)){L.keys[k]=t=='keydown';e.preventDefault()}});
+addEventListener('blur',()=>{if(L?.keys)L.keys={}});
 /* ---------- State ---------- */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let B=null,solo=false,st=null,hist=[],sel=null,arm=null,drag=null,power=null,meter=null,view=null,free=false;
 const KEY='first-spark-v1';let save={done:{},st:{},last:null};
 try{save=Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const persist=()=>{if(B)save.st[B.id+(solo?'-solo':'')]={parts:st.parts.map(p=>({...p,down:false})),wires:st.wires,g:st.g};try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
-const FREE=m=>({id:'free-'+m,mcu:m,bb:1,name:'Free bench',src:m=='uno'?'ELEGOO UNO R3':'Freenove ESP32-S3',mods:['servo','sonar','motor'],free:1,steps:[],goals:[],tray:['led','led','led','r220','r220','r220','r1k','r1k','r1k','r10k','r10k','btn','btn','rgb','pot','servo','sonar','motor','l293d'].concat(m=='esp'?['batt']:[]),sum:'',idea:'Build anything. Pick a sketch from a build you know, or just use the board as a power supply.'});
+const FREE=m=>({id:'free-'+m,mcu:m,bb:1,name:'Free bench',src:BOARDS[m].label,mods:m=='pi'?['servo','sonar','pir']:['servo','sonar','motor'],free:1,steps:[],goals:[],tray:['led','ledy','ledg','r220','r220','r220','r1k','r1k','r1k','r10k','r10k','btn','btn','rgb','pot','servo','sonar',m=='pi'?'pir':'motor','l293d'].concat(m=='esp'?['batt']:[]),sum:'',idea:'Build anything. Pick a sketch from a build you know, or just use the board as a power supply.'});
 let uid=1;
 
 /* ---------- Drawing ---------- */
 const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
 const OFF={mod:0,bb:0,mcu:0};
-function layout(b){let y=6;OFF.mod=y;if(b.mods)y+=104;OFF.bb=y;if(b.bb)y+=264;OFF.mcu=y+2;y+=b.mcu=='uno'?164:128;return{x:0,y:0,w:400,h:y+4}}
+function layout(b){if(b.lab)return{x:0,y:0,w:400,h:400};let y=6;OFF.mod=y;if(b.mods)y+=104;OFF.bb=y;if(b.bb)y+=264;OFF.mcu=y+2;y+=BOARDS[b.mcu].h;return{x:0,y:0,w:400,h:y+4}}
 const modX={};
 function holePos(h){let m;
  if(/^[TB][+-]/.test(h))return{x:CX(+h.slice(2)),y:OFF.bb+{'T+':14,'T-':29,'B+':229,'B-':244}[h.slice(0,2)]};
  if(m=h.match(/^([a-j])(\d+)$/))return{x:CX(+m[2]),y:OFF.bb+RY[ROWS.indexOf(m[1])]};
- if(h.startsWith('p:')){const n=h.slice(2);if(B.mcu=='uno'){let i=UNO_T.indexOf(n);if(i>=0&&n)return{x:80+i*16+(i>9?9:0),y:OFF.mcu+16};i=UNO_B.indexOf(n);return{x:158+i*16+(i>6?16:0),y:OFF.mcu+146}}
-  let i=ESP_T.indexOf(n);if(i>=0)return{x:22+i*18.7,y:OFF.mcu+15};i=ESP_B.indexOf(n);return{x:22+i*18.7,y:OFF.mcu+110}}
- for(const k in MODS){const i=MODS[k].p.findIndex(q=>q[0]==h);if(i>=0)return{x:(modX[k]||0)+(k=='sonar'?27+i*28:k=='servo'?68+i*18:30+i*34),y:OFF.mod+92}}
+ if(h.startsWith('p:')){const q=pinXY[B.mcu][h.slice(2)];return q?{x:q.x,y:q.y+OFF.mcu}:{x:0,y:0}}
+ for(const k in MODS){const i=MODS[k].p.findIndex(q=>q[0]==h);if(i>=0)return{x:(modX[k]||0)+(k=='sonar'?27+i*28:k=='servo'?68+i*18:k=='pir'?25+i*27:30+i*34),y:OFF.mod+92}}
  return{x:0,y:0}}
 function allHoles(){const o=[];if(B.bb){for(let c=1;c<=NC;c++){for(const r of ROWS)o.push(r+c);for(const r of['T+','T-','B+','B-'])o.push(r+c)}}
- for(const n of B.mcu=='uno'?UNO_T.concat(UNO_B):ESP_T.concat(ESP_B))if(n)o.push('p:'+n);
+ for(const n of pinNames(B.mcu))o.push('p:'+n);
  for(const p of st.parts)if(MODS[p.kind])for(const q of MODS[p.kind].p)o.push(q[0]);return o}
 const occupied=(skip)=>{const s={};for(const p of st.parts)if(p!==skip)p.legs.forEach(l=>s[l]=p);for(const w of st.wires){s[w.a]=w;s[w.b]=w}return s};
 const dots=a=>a.map(([x,y])=>`M${x} ${y}h.01`).join('');
@@ -515,7 +831,9 @@ function drawBoard(){let s=`<rect class="mat" x="-600" y="-600" width="1600" hei
   <rect x="42" y="${y+8}" width="14" height="14" rx="2" fill="#dfe3e6"/><circle cx="49" cy="${y+15}" r="4.5" fill="#e23b2e"/>
   ${T(252,y+77,'UNO R3','fill="#fff" font-size="20" font-weight="800" text-anchor="middle"')}
   ${T(103,y+70,'L','class="pl" text-anchor="end"')}<rect id="ledL" x="107" y="${y+62}" width="12" height="8" rx="1.5" fill="#59431c"/>${T(103,y+84,'ON','class="pl" text-anchor="end"')}<rect id="ledON" x="107" y="${y+76}" width="12" height="8" rx="1.5" fill="#1f4a2c"/>`;
-  s+=strip(UNO_T,16,y,24,1)+strip(UNO_B,146,y,138,0)}
+  s+=strips()}
+ else if(B.mcu=='pico')s+=drawPico(y)+strips();
+ else if(B.mcu=='pi')s+=drawPi(y)+strips();
  else{s+=`<rect x="8" y="${y+6}" width="384" height="118" rx="7" fill="#0003"/><rect x="8" y="${y+1}" width="384" height="118" rx="7" fill="#17181b"/>
   <rect x="24" y="${y+42}" width="44" height="40" fill="#0b2620"/><path d="M30 ${y+76}v-28h7v22h7v-22h7v22h7v-22" stroke="#c9a44a" stroke-width="2" fill="none"/>
   <rect x="68" y="${y+41}" width="96" height="42" rx="3" fill="#c4c9cd"/>${T(116,y+66,'ESP32-S3','font-size="13" font-weight="800" fill="#3b4046" text-anchor="middle"')}
@@ -524,16 +842,20 @@ function drawBoard(){let s=`<rect class="mat" x="-600" y="-600" width="1600" hei
   <rect x="246" y="${y+46}" width="12" height="7" rx="1.5" id="ledON" fill="#1f4a2c"/>${T(262,y+53,'ON','class="pl"')}<rect x="246" y="${y+58}" width="12" height="7" rx="1.5" id="ledL" fill="#1c2f55"/>${T(262,y+65,'IO2','class="pl"')}
   <rect x="296" y="${y+42}" width="34" height="17" rx="5" fill="#c9ced3"/><rect x="296" y="${y+64}" width="34" height="17" rx="5" fill="#c9ced3"/><rect x="303" y="${y+48}" width="20" height="5" rx="2.5" fill="#555"/><rect x="303" y="${y+70}" width="20" height="5" rx="2.5" fill="#555"/>
   <rect id="jack" x="350" y="${y+46}" width="34" height="32" rx="4" fill="#060708" stroke="#3d4147"/>`;
-  s+=strip(ESP_T,0,y,23,1)+strip(ESP_B,0,y,102,0)}
+  s+=strips()}
  return s}
-function strip(names,_,y,ly,top){const d=[];let s='';for(const n of names){if(!n)continue;const p=holePos('p:'+n);d.push([p.x,p.y]);const pwm=B.mcu=='uno'&&['3','5','6','9','10','11'].includes(n),l=(pwm?'~':'')+n.replace(/^GND\d/,'GND').replace('3V3','3.3V');
-  s+=`<text transform="translate(${p.x+3.2} ${top?p.y+11:p.y-11}) rotate(-90)" class="pl" text-anchor="${top?'end':'start'}">${l}</text>`}
+const strips=()=>BOARDS[B.mcu].rows.map(strip).join('');
+function strip(r){const d=[];let s='';for(const n of r.n){const p=holePos('p:'+n);d.push([p.x,p.y]);const pwm=B.mcu=='uno'&&['3','5','6','9','10','11'].includes(n),l=(pwm?'~':'')+(B.mcu=='pico'&&/^\d+$/.test(n)?'GP':'')+n.replace(/^GND\d/,'GND').replace(/^3V3\d?/,'3.3V').replace(/^5V\d/,'5V');
+  s+=`<text transform="translate(${p.x+3.2} ${r.up?p.y-11:p.y+11}) rotate(-90)" class="pl" text-anchor="${r.up?'start':'end'}">${l}</text>`}
  const a=d[0],b=d[d.length-1];return`<rect x="${a[0]-9}" y="${a[1]-8}" width="${b[0]-a[0]+18}" height="16" rx="2" fill="#060708"/><path d="${dots(d)}" stroke="#5b6168" stroke-width="7.5" stroke-linecap="round"/><path d="${dots(d)}" stroke="#d8b765" stroke-width="3.4" stroke-linecap="round"/>`+s}
+const drawPico=y=>`<rect x="8" y="${y+6}" width="384" height="118" rx="5" fill="#0003"/><rect x="8" y="${y+1}" width="384" height="118" rx="5" fill="#1d6b45"/><rect x="0" y="${y+48}" width="30" height="28" rx="3" fill="#c9ced3"/><rect x="40" y="${y+60}" width="12" height="8" rx="1.5" id="ledL" fill="#2c4a1f"/>${T(55,y+67,'LED','class="pl"')}<rect x="82" y="${y+52}" width="24" height="24" rx="3" fill="#e9ecee"/><circle cx="94" cy="${y+64}" r="8" fill="#fff" stroke="#c4c9cd"/>${T(110,y+67,'BOOTSEL','class="pl"')}<rect x="168" y="${y+52}" width="38" height="24" rx="2" fill="#101214"/>${T(187,y+67,'RP2350','class="pl" text-anchor="middle"')}<rect x="286" y="${y+52}" width="72" height="24" rx="3" fill="#c4c9cd"/>${T(322,y+68,'Wi-Fi','font-size="12" font-weight="800" fill="#3b4046" text-anchor="middle"')}${T(246,y+68,'Pico 2 W','font-size="15" font-weight="800" fill="#fff" text-anchor="middle"')}<rect id="ledON" width="0" height="0"/>`;
+const drawPi=y=>`<rect x="6" y="${y+6}" width="388" height="156" rx="9" fill="#0003"/><rect x="6" y="${y+1}" width="388" height="156" rx="9" fill="#1c7a46"/><circle cx="8" cy="${y+3}" r="0"/><rect x="82" y="${y+96}" width="52" height="50" rx="3" fill="#c4c9cd"/><rect x="166" y="${y+100}" width="38" height="38" rx="2" fill="#101214"/>${T(258,y+112,'Raspberry Pi','font-size="15" font-weight="800" fill="#fff" text-anchor="middle"')}${T(258,y+128,'4 or 5','font-size="11" font-weight="700" fill="#fff" text-anchor="middle"')}<rect x="330" y="${y+92}" width="66" height="28" rx="2" fill="#c9ced3"/><rect x="330" y="${y+126}" width="66" height="26" rx="2" fill="#c9ced3"/><path d="M338 ${y+106}h50M338 ${y+139}h50" stroke="#2b66e6" stroke-width="5"/><rect x="22" y="${y+144}" width="26" height="13" rx="3" fill="#c9ced3"/><rect x="52" y="${y+144}" width="20" height="13" rx="2" fill="#17181b"/><rect id="ledON" x="20" y="${y+104}" width="12" height="7" rx="1.5" fill="#1f4a2c"/><rect id="ledL" x="0" y="0" width="0" height="0"/>${T(36,y+111,'PWR','class="pl"')}`;
+const LC={led:['#e8473a','#b92f24','gr'],ledy:['#ffcf33','#d19c00','gry'],ledg:['#35b56a','#1f7d45','grg']};
 
 const BANDS={r220:['#c22','#c22','#6b3a1a'],r1k:['#6b3a1a','#111','#c22'],r10k:['#6b3a1a','#111','#e2700f']};
 function drawPart(p,pos){const L=pos||p.legs.map(holePos),leg=(a,b)=>`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#9aa0a6" stroke-width="2.6" stroke-linecap="round"/>`;let s='';const[a,b]=L;
  if(RV[p.kind]){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ang=Math.abs(a.x-b.x)<2?90:0,len=ang?34:36;s=leg(a,b)+`<g transform="translate(${mx} ${my}) rotate(${ang})"><rect x="${-len/2}" y="-6" width="${len}" height="12" rx="5" fill="${p.kind=='r220'?'#7fc4dd':'#d9c08f'}" stroke="#0002"/>${BANDS[p.kind].map((c,i)=>`<rect x="${-11+i*7}" y="-6" width="3.6" height="12" fill="${c}"/>`).join('')}<rect x="11" y="-6" width="2.6" height="12" fill="#c9a227"/></g>${p.burnt?burn(mx,my):''}`}
- else if(p.kind=='led'){const x=(a.x+b.x)/2,y=a.y-26;s=leg(a,{x:x+(a.x<b.x?-5:5),y:y+8})+leg(b,{x:x+(a.x<b.x?5:-5),y:y+8})+`<circle class="glow" data-p="${p.id}" cx="${x}" cy="${y}" r="34" fill="url(#gr)" opacity="0"/><path d="M${x-10} ${y+9}v-9a10 10 0 0 1 20 0v9z" fill="${p.burnt?'#3b3330':'#e8473a'}"/><path d="M${x-6} ${y+1}a6 6 0 0 1 5-6" stroke="#fff9" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="${x-11.5}" y="${y+7}" width="23" height="4.5" rx="1.5" fill="${p.burnt?'#2b2422':'#b92f24'}"/>${T(a.x+(a.x<b.x?-9:9),a.y-6,'+','class="pm"')}${p.burnt?burn(x,y):''}`}
+ else if(isLed(p.kind)){const lc=LC[p.kind],x=(a.x+b.x)/2,y=a.y-26;s=leg(a,{x:x+(a.x<b.x?-5:5),y:y+8})+leg(b,{x:x+(a.x<b.x?5:-5),y:y+8})+`<circle class="glow" data-p="${p.id}" cx="${x}" cy="${y}" r="34" fill="url(#${lc[2]})" opacity="0"/><path d="M${x-10} ${y+9}v-9a10 10 0 0 1 20 0v9z" fill="${p.burnt?'#3b3330':lc[0]}"/><path d="M${x-6} ${y+1}a6 6 0 0 1 5-6" stroke="#fff9" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="${x-11.5}" y="${y+7}" width="23" height="4.5" rx="1.5" fill="${p.burnt?'#2b2422':lc[1]}"/>${T(a.x+(a.x<b.x?-9:9),a.y-6,'+','class="pm"')}${p.burnt?burn(x,y):''}`}
  else if(p.kind=='rgb'){const x=(a.x+L[3].x)/2,y=a.y-26,o=a.x<L[3].x?1:-1;s=L.map((q,i)=>leg(q,{x:x+o*(i-1.5)*4.5,y:y+8})).join('')+`<circle class="glow3" data-p="${p.id}" cx="${x}" cy="${y}" r="38" fill="#fff" opacity="0"/><path class="body3" d="M${x-11} ${y+9}v-9a11 11 0 0 1 22 0v9z" fill="${p.burnt?'#3b3330':'#eef2f4'}" stroke="#aab2b8"/><rect x="${x-12.5}" y="${y+7}" width="25" height="4.5" rx="1.5" fill="#cfd6da"/>${['R','−','G','B'].map((t,i)=>T(L[i].x,L[i].y+13,t,'class="pm s"')).join('')}`}
  else if(p.kind=='btn'){const x=(a.x+b.x)/2,y=(a.y+L[2].y)/2;s=L.map(q=>leg(q,{x:q.x,y})).join('')+`<rect x="${x-19}" y="${y-13}" width="38" height="26" rx="3" fill="#4a4f55"/><rect x="${x-19}" y="${y-13}" width="38" height="22" rx="3" fill="#5d636a"/><circle cx="${x}" cy="${y-1}" r="${p.down?7.5:9}" fill="${p.down?'#111':'#22262a'}" stroke="#0005"/>${T(x,y+3,p.tag||'',`fill="#fff" font-size="10" font-weight="800" text-anchor="middle"`)}`}
  else if(p.kind=='pot'){const x=b.x,y=a.y-24;s=L.map(q=>leg(q,{x:q.x,y:y+10})).join('')+`<rect x="${x-38}" y="${y-13}" width="76" height="27" rx="4" fill="#d5732a"/><circle cx="${x}" cy="${y}" r="15" fill="#c8cdd2"/><circle cx="${x}" cy="${y}" r="9" fill="#eceff1"/><path class="knob" data-c="${x} ${y}" d="M${x} ${y}v-13" stroke="#333" stroke-width="3" stroke-linecap="round" transform="rotate(${-135+270*knob} ${x} ${y})"/>`}
@@ -546,13 +868,14 @@ function drawMod(p){const x=modX[p.kind]||0,y=OFF.mod;let s='';
  const pins=(c)=>MODS[p.kind].p.map(([h],i)=>{const q=holePos(h);return`<rect x="${q.x-7}" y="${q.y-8}" width="14" height="15" rx="2" fill="#0b0c0d"/><circle cx="${q.x}" cy="${q.y}" r="3" fill="#d8b765"/><circle cx="${q.x}" cy="${q.y-12}" r="0" fill="${c?c[i]:''}"/>`}).join('');
  if(p.kind=='servo'){const c=['#7a4a22','#d8332a','#ef8a1d'];s=MODS.servo.p.map(([h],i)=>{const q=holePos(h);return`<path d="M${x+66} ${y+50+i*4}Q${q.x} ${y+52} ${q.x} ${q.y-8}" stroke="${c[i]}" stroke-width="4" fill="none"/>`}).join('')+`<rect x="${x+2}" y="${y+32}" width="78" height="9" rx="2" fill="#1b4fc4"/><rect x="${x+12}" y="${y+24}" width="58" height="42" rx="4" fill="#2b66e6"/><rect x="${x+12}" y="${y+56}" width="58" height="10" rx="3" fill="#1b4fc4"/><circle cx="${x+30}" cy="${y+38}" r="11" fill="#1b4fc4"/><g id="horn" data-c="${x+30} ${y+38}" transform="rotate(${-servoA} ${x+30} ${y+38})"><rect x="${x+25}" y="${y+33}" width="42" height="10" rx="5" fill="#fff" stroke="#0002"/><circle cx="${x+30}" cy="${y+38}" r="4" fill="#9aa"/></g>`+pins(c)+T(x+20,y+86,'Servo','class="ml"')+(p.burnt?burn(x+40,y+34):'')}
  if(p.kind=='sonar')s=`<rect x="${x+4}" y="${y+12}" width="130" height="70" rx="5" fill="#1b59b8"/><circle cx="${x+34}" cy="${y+42}" r="23" fill="#d6dade"/><circle cx="${x+34}" cy="${y+42}" r="17" fill="#3c4147"/><circle cx="${x+104}" cy="${y+42}" r="23" fill="#d6dade"/><circle cx="${x+104}" cy="${y+42}" r="17" fill="#3c4147"/><path d="M${x+22} ${y+36}h24M${x+20} ${y+42}h28M${x+22} ${y+48}h24M${x+92} ${y+36}h24M${x+90} ${y+42}h28M${x+92} ${y+48}h24" stroke="#747b82" stroke-width="1.4"/>${T(x+69,y+24,'HC-SR04','fill="#fff" font-size="9" font-weight="700" text-anchor="middle"')}`+pins()+MODS.sonar.p.map(([h,l],i)=>T(holePos(h).x,y+77,l,'fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle"')).join('')+(p.burnt?burn(x+69,y+34):'');
+ if(p.kind=='pir')s=`<rect x="${x+4}" y="${y+34}" width="96" height="48" rx="4" fill="#1c7a46"/><path d="M${x+18} ${y+44}a34 34 0 0 1 68 0z" fill="#f4f4f0" stroke="#c9c9c0"/><path d="M${x+36} ${y+43}l5-26M${x+52} ${y+43}V${y+12}M${x+68} ${y+43}l-5-26M${x+23} ${y+30}h58" stroke="#d3d3ca" stroke-width="1.6" fill="none"/>`+pins()+MODS.pir.p.map(([h,l])=>T(holePos(h).x,y+74,l,'fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle"')).join('');
  if(p.kind=='motor')s=`<path d="M${x+38} ${y+60}L${holePos('m:a').x} ${y+88}M${x+58} ${y+60}L${holePos('m:b').x} ${y+88}" stroke="#c22" stroke-width="3.5"/><rect x="${x+22}" y="${y+26}" width="52" height="38" rx="9" fill="#b9c0c6"/><rect x="${x+22}" y="${y+48}" width="52" height="16" rx="7" fill="#98a0a7"/><g id="prop" data-c="${x+48} ${y+22}"><circle cx="${x+48}" cy="${y+22}" r="20" fill="none" stroke="#111" stroke-width="7"/><path d="M${x+48} ${y+3}v38M${x+29} ${y+22}h38" stroke="#ef7d1a" stroke-width="4"/><circle cx="${x+48}" cy="${y+22}" r="5" fill="#ef7d1a"/></g>`+pins();
  return s}
 function wirePath(a,b){const d=Math.hypot(a.x-b.x,a.y-b.y),k=Math.min(26,d*.13),nx=(a.y-b.y)/(d||1),ny=(b.x-a.x)/(d||1),s=nx<0?-1:1;return`M${a.x} ${a.y}Q${(a.x+b.x)/2+nx*k*s} ${(a.y+b.y)/2+ny*k*s} ${b.x} ${b.y}`}
 const drawWire=(w,a=holePos(w.a),b=holePos(w.b))=>{const d=wirePath(a,b);return`<g data-wire="${w.id}" class="${sel==w.id?'sel':''}"><path d="${d}" stroke="#0003" stroke-width="5" fill="none" transform="translate(1.5 3)"/><path d="${d}" stroke="${w.c}" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff5" stroke-width="1.2" fill="none"/><circle cx="${a.x}" cy="${a.y}" r="4.2" fill="${w.c}" stroke="#fff" stroke-width="1"/><circle cx="${b.x}" cy="${b.y}" r="4.2" fill="${w.c}" stroke="#fff" stroke-width="1"/></g>`};
 
 let servoA=90,knob=.62,propA=0;
-function draw(){full=layout(B);
+function draw(){full=layout(B);if(B.lab){for(const g of['parts','wires','usb','ghost','dragl'])$('#'+g).innerHTML='';return fitView()}
  let x=8;for(const k of B.mods||[]){modX[k]=B.mods.length==1?(400-MODS[k].w)/2:x;x+=MODS[k].w+(B.mods.length==3?14:60)}
  $('#bg').innerHTML=drawBoard();drawTop();fitView()}
 function drawTop(){
@@ -567,7 +890,7 @@ function drawGhost(){let s='';const c=cur();
  if(arm?.h){const p=holePos(arm.h);s+=`<circle class="ring" cx="${p.x}" cy="${p.y}" r="10"/>`}
  $('#ghost').innerHTML=s}
 const short=h=>{const b=base(h);return b=='GND'?'GND':/^[TB]/.test(h)?(h[1]=='+'?'+ rail':'− rail'):h.startsWith('p:')?nice(h).replace('3V3','3.3V'):h.includes(':')?nice(h).split(' ').pop():'column '+h.slice(1)};
-function freeAlt(h){const o=occupied();if(!o[h])return h;const b=base(h);if(b=='GND'&&B.mcu=='uno')return['p:GND','p:GND2','p:GND3'].find(x=>!o[x])||h;return allHoles().filter(x=>base(x)==b&&!o[x]).sort((x,y)=>{const p=holePos(h),q=holePos(x),r=holePos(y);return Math.hypot(q.x-p.x,q.y-p.y)-Math.hypot(r.x-p.x,r.y-p.y)})[0]||h}
+function freeAlt(h){const o=occupied();if(!o[h])return h;const b=base(h);return allHoles().filter(x=>base(x)==b&&!o[x]).sort((x,y)=>{const p=holePos(h),q=holePos(x),r=holePos(y);return Math.hypot(q.x-p.x,q.y-p.y)-Math.hypot(r.x-p.x,r.y-p.y)})[0]||h}
 const target=o=>{if(!o.at)return[];if(RV[o.part])return o.at;return legs(o.part,o.at[0],false,false)};
 
 /* ---------- Steps ---------- */
@@ -575,7 +898,7 @@ function stepDone(o){
  if(o.wire){const u=wireNets(st,null,1);if(o.wire.some(h=>MODS_of(h)&&!st.parts.some(p=>p.kind==MODS_of(h))))return false;return u.f(base(o.wire[0]))==u.f(base(o.wire[1]))}
  const want=o.at&&target(o).map(base);
  return st.parts.some(p=>p.kind==o.part&&!p.burnt&&(!o.at||p.legs.map(base).join()==want.join()||RV[p.kind]&&p.legs.map(base).reverse().join()==want.join()))}
-const MODS_of=h=>({s:'servo',u:'sonar',m:'motor'})[h.includes(':')&&h[0]!='p'?h[0]:''];
+const MODS_of=h=>({s:'servo',u:'sonar',m:'motor',i:'pir'})[h.includes(':')&&h[0]!='p'?h[0]:''];
 const cur=()=>B.steps.find(o=>!stepDone(o));
 const wired=()=>!cur();
 const gapsDone=()=>!B.g||Object.keys(B.g).every(k=>st.g[k]);
@@ -613,7 +936,7 @@ function partSnap(kind,p,o,skip){const oc=occupied(skip),ok=L=>L&&!L.some(l=>oc[
  if(MODS[kind]||kind=='batt')return[];
  if(c?.part==kind&&!solo&&c.at){const L=target(c),q=L.map(holePos),cx=(Math.min(...q.map(a=>a.x))+Math.max(...q.map(a=>a.x)))/2,cy=(Math.min(...q.map(a=>a.y))+Math.max(...q.map(a=>a.y)))/2;if(ok(L)&&Math.hypot(cx-p.x,cy-p.y)<44)return L}
  let best=null,bd=60;for(const r of ROWS)for(let k=1;k<=NC;k++){const L=legs(kind,r+k,o.flip,o.vert);if(!ok(L))continue;const q=L.map(holePos),cx=(Math.min(...q.map(a=>a.x))+Math.max(...q.map(a=>a.x)))/2,cy=(Math.min(...q.map(a=>a.y))+Math.max(...q.map(a=>a.y)))/2,d=Math.hypot(cx-p.x,cy-p.y);if(d<bd){bd=d;best=L}}return best}
-function startPart(kind,e,part){const c=cur(),o=part?{flip:part.flip,vert:part.vert}:{flip:solo&&kind=='led'&&!st.parts.some(p=>p.kind=='led'),vert:!!(RV[kind]&&(c?.part==kind&&c.at&&c.at[0].slice(1)==c.at[1].slice(1)||!c?.part&&B.id=='rgb'))};
+function startPart(kind,e,part){const c=cur(),o=part?{flip:part.flip,vert:part.vert}:{flip:solo&&isLed(kind)&&!st.parts.some(p=>isLed(p.kind)),vert:!!(RV[kind]&&(c?.part==kind&&c.at&&c.at[0].slice(1)==c.at[1].slice(1)||!c?.part&&B.id=='rgb'))};
  drag={type:'part',kind,o,part,sx:e.clientX,sy:e.clientY,touch:e.pointerType!='mouse',moved:false}}
 function moveDrag(e){const p=toSvg(e);if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<7)return;
  if(!drag.moved){drag.moved=true;$('#ghost').innerHTML=''}
@@ -639,7 +962,8 @@ function endDrag(e){const d=drag;drag=null;$('#dragl').innerHTML='';chip(e);loup
   else if(!d.moved){if(arm?.h&&arm.h!=d.from){const a=arm.h;arm=null;addWire(a,d.from)}else{arm=arm?.h?null:{h:d.from};if(arm)toast(`From ${nice(d.from)}. Now tap where it goes.`)}}
   drawGhost()}}
 function select(id){sel=sel==id?null:id;arm=null;drawTop();panel()}
-function down(e){pts.set(e.pointerId,e);try{svg.setPointerCapture(e.pointerId)}catch(x){}
+function down(e){if(B.lab){const p=toSvg(e);if(B.down?.(L,p)){try{svg.setPointerCapture(e.pointerId)}catch(x){}}return}
+ pts.set(e.pointerId,e);try{svg.setPointerCapture(e.pointerId)}catch(x){}
  if(pts.size==2){drag=null;$('#dragl').innerHTML='';loupe();const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),v:{...view},c:toSvg({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2})};panFrom=null;return}
  const p=toSvg(e),hit=e.target.closest('[data-part]'),part=hit&&st.parts.find(q=>q.id==hit.dataset.part);
  if(meter){const h=nearest(p,reach());if(h){if(!meter.a||meter.b){meter={a:h}}else meter.b=h;drawGhost();panel()}return}
@@ -662,8 +986,8 @@ function move(e){if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);if
  if(drag)return moveDrag(e);
  if(panFrom&&view.w<full.w*.98){const q=toSvg(e);setView({...view,x:view.x+panFrom.x-q.x,y:view.y+panFrom.y-q.y})}}
 function up(e){const o=pts.get(e.pointerId);pts.delete(e.pointerId);if(o?.btn)press(o.btn,false);if(pts.size<2)pinch=null;panFrom=null;if(drag){if(e.type=='pointercancel'){drag=null;$('#dragl').innerHTML='';chip(e);loupe();drawGhost()}else endDrag(e)}}
-svg.addEventListener('pointerdown',down);addEventListener('pointermove',e=>{if(drag&&!pts.has(e.pointerId))moveDrag(e);else move(e)});addEventListener('pointerup',e=>{if(drag&&!pts.has(e.pointerId))endDrag(e);else up(e)});addEventListener('pointercancel',up);
-svg.addEventListener('wheel',e=>{e.preventDefault();const p=toSvg(e),k=Math.exp(e.deltaY*.0015),w=Math.max(130,Math.min(full.w,view.w*k)),f=w/view.w;setView({x:p.x-(p.x-view.x)*f,y:p.y-(p.y-view.y)*f,w,h:view.h*f})},{passive:false});
+svg.addEventListener('pointerdown',down);addEventListener('pointermove',e=>{if(B?.lab)return B.move?.(L,toSvg(e));if(drag&&!pts.has(e.pointerId))moveDrag(e);else move(e)});addEventListener('pointerup',e=>{if(B?.lab)return B.up?.(L);if(drag&&!pts.has(e.pointerId))endDrag(e);else up(e)});addEventListener('pointercancel',e=>B?.lab?B.up?.(L):up(e));
+svg.addEventListener('wheel',e=>{e.preventDefault();if(B.lab)return;const p=toSvg(e),k=Math.exp(e.deltaY*.0015),w=Math.max(130,Math.min(full.w,view.w*k)),f=w/view.w;setView({x:p.x-(p.x-view.x)*f,y:p.y-(p.y-view.y)*f,w,h:view.h*f})},{passive:false});
 let full={x:0,y:0,w:400,h:500};
 function fitView(){full=layout(B);setView({...full})}
 function setView(v){view=v;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);$('#fit').hidden=v.w>full.w*.97}
@@ -680,7 +1004,7 @@ let raf,last=0,servoT=null,box=40,obj={a:70,d:60},R=null,acc=0;
 function loop(now){if(!power)return;acc+=Math.min(.1,(now-last)/1000);last=now;let n=0;while(acc>1/60&&n++<8&&power){acc-=1/60;tick(1/60)}if(power){paintPower();livePanel();raf=requestAnimationFrame(loop)}}
 function press(id,on){const p=st.parts.find(q=>q.id==id);if(!p)return;p.down=on;click(on?500:380,.03);if(power){drawTopLight()}}
 const drawTopLight=()=>{$('#parts').innerHTML=st.parts.map(p=>drawPart(p)).join('')};
-function tick(dt){const P=power,VL=B.mcu=='uno'?5:3.3;P.t+=dt;const outs={},pulls={};P.duty={};P.servo=null;
+function tick(dt){const P=power,VL=BOARDS[B.mcu].VL;P.t+=dt;const outs={},pulls={};P.duty={};P.servo=null;
  const ps=(c)=>c&&(R.u.f(base('p:'+c)));
  const io={t:P.t,every:s=>{const k=Math.floor(P.t/s),y=P.ev[s]!==k;P.ev[s]=k;return y},
   out:(p,v,d=1)=>{outs[p]=[!!v,d]},
@@ -692,7 +1016,7 @@ function tick(dt){const P=power,VL=B.mcu=='uno'?5:3.3;P.t+=dt;const outs={},pull
    const noise=()=>(Math.random()-.5)*.6;if(rad){return Math.abs(servoA-obj.a)<13?obj.d+noise():0}return box+noise()}};
  if(P.run&&P.prog?.run)P.prog.run(io,P.g,P.p);
  P.outs=outs;P.pulls=pulls;
- const sig=JSON.stringify([outs,pulls,st.parts.map(p=>[p.id,p.down,p.burnt]),knob,st.wires.length]);
+ const sig=JSON.stringify([outs,pulls,st.parts.map(p=>[p.id,p.down,p.burnt]),knob,walk,st.wires.length]);
  if(sig!=P.sig){P.sig=sig;R=solve(st,B.mcu,outs,pulls,knob);if(fault())return}
  const dutyAt=n=>{for(const k in outs)if(R.N('p:'+k)==n)return outs[k][0]?outs[k][1]:0;return null};
  /* servo */
@@ -702,9 +1026,9 @@ function tick(dt){const P=power,VL=B.mcu=='uno'?5:3.3;P.t+=dt;const outs={},pull
  let ms=0;if(st.parts.some(p=>p.kind=='motor')){const v=R.volt('m:a')-R.volt('m:b');let d=1;if(R.chipOK){const q=dutyAt(R.C[0]);const q2=dutyAt(R.C[8]);d=[2,5].some(i=>R.C[i]==R.N('m:a')||R.C[i]==R.N('m:b'))?(q??1):(q2??1)}ms=v/3.6*d}
  P.motor=(P.motor||0)+(ms-(P.motor||0))*Math.min(1,dt*7);propA=(propA+P.motor*dt*900)%360;
  /* lights */
- P.led={};P.rgb=null;for(const d of R.D){let q=1;for(const k in outs)if(outs[k][0]&&outs[k][1]<1&&conn(R,'p:'+k,d.a))q=outs[k][1];const b=Math.min(1,Math.sqrt(d.i/.014))*(q<1?q:1);if(d.p.kind=='led')P.led[d.p.id]=b;else(P.rgb??=[0,0,0])[d.c]=d.i>.0005?Math.min(1,q):0}
- const L13=outs[B.mcu=='uno'?'13':'2'];P.L=L13?.[0]?L13[1]:0;
- const r={t:P.t,s:P.s,p:P.p,L:P.L,led:Math.max(0,...Object.values(P.led)),rgb:P.rgb,servo:P.servoOK?servoA:90,motor:P.motor,dist:box,obj,knob,camOpen:P.cam,gap:k=>P.g[k],v:h=>R.volt(h),anyPress:pin=>st.parts.some(p=>p.kind=='btn'&&p.down&&pressOn(p,pin))};
+ P.led={};P.rgb=null;for(const d of R.D){let q=1;for(const k in outs)if(outs[k][0]&&outs[k][1]<1&&conn(R,'p:'+k,d.a))q=outs[k][1];const b=Math.min(1,Math.sqrt(d.i/.014))*(q<1?q:1);if(isLed(d.p.kind))P.led[d.p.id]=b;else(P.rgb??=[0,0,0])[d.c]=d.i>.0005?Math.min(1,q):0}
+ const L13=outs[BOARDS[B.mcu].led];P.L=L13?.[0]?L13[1]:0;
+ const r={t:P.t,s:P.s,p:P.p,L:P.L,led:Math.max(0,...Object.values(P.led)),lit:k=>Math.max(0,...st.parts.filter(p=>p.kind==k).map(p=>P.led[p.id]||0)),walk,rgb:P.rgb,servo:P.servoOK?servoA:90,motor:P.motor,dist:box,obj,knob,camOpen:P.cam,gap:k=>P.g[k],v:h=>R.volt(h),anyPress:pin=>st.parts.some(p=>p.kind=='btn'&&p.down&&pressOn(p,pin))};
  if(P.t>.15)B.goals.forEach((g,i)=>{if(!P.met[i]&&g[1](r)){P.met[i]=true;click(880,.15);if(P.met.every(Boolean))win()}})}
 /* joined directly or through resistors */
 function conn(R,h,n){const u=new UF;for(const p of st.parts)if(RV[p.kind]&&!p.burnt&&!p.legs.some(l=>['GND','p:5V','p:3V3'].some(x=>R.N(l)==R.u.f(x))))u.u(R.N(p.legs[0]),R.N(p.legs[1]));return u.f(R.N(h))==u.f(n)}
@@ -717,16 +1041,17 @@ function fault(){let m=null,p=null;const pin=R.S.filter(s=>s.t=='pin');
  const hot=R.D.find(d=>d.i>.03);
  if(hot){p=hot.p;m=['The LED burned out',`About ${Math.round(hot.i*1000)} mA went through it and it can take around 20. It needs a resistor in its path.`]}
  else if(uv('servo','s:vcc','s:gnd')){p=mod('servo');m=['The servo is wired backwards','5V went into the brown wire. Red is plus, brown is minus.']}
+ else if(uv('pir','i:vcc','i:gnd')){p=mod('pir');m=['The motion sensor is wired backwards','VCC and GND are swapped.']}
  else if(uv('sonar','u:vcc','u:gnd')){p=mod('sonar');m=['The sensor is wired backwards','VCC and Gnd are swapped. This usually kills it.']}
  else if(R.S[0].i>.45)m=['Short circuit',`5V has a path straight to GND with nothing in the way. ${B.mcu=='uno'?'The UNO has a small fuse on USB that cuts out and recovers.':'Your USB port should cut out, but the board can get hot fast.'} Look for a wire joining + and −.`];
  else if(R.S[1].i>.3)m=['Short on 3.3V','Something joins the 3.3V supply to another rail or to GND.'];
- else{const over=B.mcu=='esp'&&ESP_T.concat(ESP_B).filter(n=>/^\d/.test(n)).find(n=>st.wires.some(w=>w.a=='p:'+n||w.b=='p:'+n)&&R.volt('p:'+n)>3.65);
-  if(over)m=[`Too much voltage on GPIO ${over}`,`That pin is seeing ${R.volt('p:'+over).toFixed(1)}V. ESP32-S3 pins are 3.3V parts, and this can destroy the chip.`];
-  else{const o=pin.find(s=>Math.abs(s.i)>.042);if(o){const mo=st.parts.some(q=>q.kind=='motor')&&conn(R,'p:'+o.pin,R.N('m:a'))||st.parts.some(q=>q.kind=='motor')&&conn(R,'p:'+o.pin,R.N('m:b'));m=[`Pin ${o.pin} is overloaded`,`It is being asked for ${Math.round(Math.abs(o.i)*1000)} mA and a pin can only give about 40. ${mo?'A motor has to go through the driver chip.':'Look for a missing resistor or a wire straight to a rail.'}`]}}}
+ else{const bd=BOARDS[B.mcu],over=B.mcu!='uno'&&pinNames(B.mcu).filter(n=>/^\d+$/.test(n)).find(n=>st.wires.some(w=>w.a=='p:'+n||w.b=='p:'+n)&&R.volt('p:'+n)>3.65);
+  if(over)m=[`Too much voltage on ${nice('p:'+over)}`,`That pin is seeing ${R.volt('p:'+over).toFixed(1)}V. ${bd.label} pins are 3.3V parts, and this can destroy the chip.`];
+  else{const o=pin.find(s=>Math.abs(s.i)>bd.lim);if(o){const mo=st.parts.some(q=>q.kind=='motor')&&conn(R,'p:'+o.pin,R.N('m:a'))||st.parts.some(q=>q.kind=='motor')&&conn(R,'p:'+o.pin,R.N('m:b'));m=[`Pin ${o.pin} is overloaded`,`It is being asked for ${Math.round(Math.abs(o.i)*1000)} mA and a pin can only give about ${bd.say}. ${mo?'A motor has to go through the driver chip.':'Look for a missing resistor or a wire straight to a rail.'}`]}}}
  if(!m)return false;
  const id=p?.id;unplug();if(id){const q=st.parts.find(q=>q.id==id);if(q&&q.kind!='rgb'||q)q.burnt=true}drawTop();click(110,.4,.12);dialog(`<h2>${esc(m[0])}</h2><p>${esc(m[1])}</p><p class="q">Free to break here. That is the point.</p><button class="big" data-do="fixed" data-id="${id||''}">${p?'Swap in a new part':'Back to the bench'}</button>`);return true}
 function paintPower(){const P=power,on=(q,f)=>document.querySelectorAll(q).forEach(f);
- $('#ledON')?.setAttribute('fill',P?'#3fe06f':'#1f4a2c');$('#ledL')?.setAttribute('fill',P&&P.L>.4?(B.mcu=='uno'?'#ffb52e':'#5b9bff'):(B.mcu=='uno'?'#59431c':'#1c2f55'));
+ $('#ledON')?.setAttribute('fill',P?'#3fe06f':'#1f4a2c');$('#ledL')?.setAttribute('fill',P&&P.L>.4?(B.mcu=='uno'?'#ffb52e':B.mcu=='pico'?'#7dff6b':'#5b9bff'):(B.mcu=='uno'?'#59431c':B.mcu=='pico'?'#123d1f':'#1c2f55'));
  on('#parts .glow',e=>e.setAttribute('opacity',P?.led?.[e.dataset.p]||0));
  on('#parts .glow3',e=>{const c=P?.rgb,m=c?Math.max(...c):0;e.setAttribute('opacity',m*.55);const col=c&&m>.02?`rgb(${c.map(x=>Math.round(255*Math.sqrt(x/m)))})`:'#fff';e.setAttribute('fill',col);e.nextElementSibling.setAttribute('fill',m>.02?col:'#eef2f4')});
  const h=$('#horn');h&&h.setAttribute('transform',`rotate(${-servoA} ${h.dataset.c})`);const q=$('#prop');q&&q.setAttribute('transform',`rotate(${propA} ${q.dataset.c})`);
@@ -736,17 +1061,18 @@ function paintPower(){const P=power,on=(q,f)=>document.querySelectorAll(q).forEa
 /* ---------- Side panel ---------- */
 const btn=(d,t,c='')=>`<button class="${c}" data-do="${d}">${t}</button>`;
 function info(k){const i=INFO[k];return`<dl><dt>What it does</dt><dd>${i[1]}</dd><dt>Why you need it</dt><dd>${i[2]}</dd></dl>`}
-function panel(){const c=cur(),n=B.steps.length,i=c?B.steps.indexOf(c):n,total=n+(B.g?1:0)+1;let h='';
+function panel(){$('#bench').classList.toggle('lab',!!B.lab);for(const i of['un','mt','pw'])$('#'+i).hidden=!!B.lab;$('#wy').hidden=!B.lab;if(B.lab){$('#cd').hidden=true;$('#tray').hidden=true;$('#card').innerHTML=labPanel();return}
+ const c=cur(),n=B.steps.length,i=c?B.steps.indexOf(c):n,total=n+(B.g?1:0)+1;let h='';
  $('#pw').textContent=power?'Unplug':'Plug in';$('#pw').className=power?'on':'';$('#mt').className=meter?'on':'';$('#cd').hidden=!B.g&&!B.free;$('#un').disabled=!hist.length||!!power;
  if(meter)h=meterHTML();
  else if(sel){const p=st.parts.find(p=>p.id==sel),w=st.wires.find(w=>w.id==sel);
   if(w)h=`<h2>Jumper wire</h2><p>${esc(nice(w.a))} to ${esc(nice(w.b))}</p><div class="row">${btn('rm','Remove wire','big')}${btn('unsel','Keep it')}</div>`;
-  else if(p)h=`<h2>${INFO[p.kind][0]}</h2>${info(p.kind)}<div class="row">${['led','rgb','l293d'].includes(p.kind)?btn('flip','Turn around'):RV[p.kind]?btn('flip','Rotate'):''}${btn('rm','Remove')}${btn('unsel','Done')}</div>`}
+  else if(p)h=`<h2>${INFO[p.kind][0]}</h2>${info(p.kind)}<div class="row">${isLed(p.kind)||['rgb','l293d'].includes(p.kind)?btn('flip','Turn around'):RV[p.kind]?btn('flip','Rotate'):''}${btn('rm','Remove')}${btn('unsel','Done')}</div>`}
  else if(power)h=runHTML();
- else if(B.free)h=`<h2>Free bench</h2><p>${B.idea}</p><label class="f">Sketch on the board <select id="sk"><option value="">None</option>${BUILDS.filter(b=>b.mcu==B.mcu&&b.g&&b.id!='espcam').map(b=>`<option value="${b.id}" ${st.sketch==b.id?'selected':''}>${b.name}</option>`).join('')}</select></label><p class="q">Drag parts from the tray. Drag from one hole to another to run a wire.</p>`;
+ else if(B.free)h=`<h2>Free bench</h2><p>${B.idea}</p><label class="f">Code on the board <select id="sk"><option value="">None</option>${BUILDS.filter(b=>b.mcu==B.mcu&&b.g&&b.id!='espcam').map(b=>`<option value="${b.id}" ${st.sketch==b.id?'selected':''}>${b.name}</option>`).join('')}</select></label><p class="q">Drag parts from the tray. Drag from one hole to another to run a wire.</p>`;
  else if(solo&&c)h=`<p class="n">From memory</p><h2>${esc(B.name)}</h2><ul class="goals">${B.goals.map(g=>`<li>${g[0]}</li>`).join('')}</ul><p class="q">No guides this time. ${B.g?'Check the pin numbers in the code.':''}</p><div class="row">${btn('hint','Show me the next step')}</div>${hintOn?`<p class="hint">${c.t}</p>`:''}`;
  else if(c){h=`<p class="n">Step ${i+1} of ${total}</p><h2>${c.t}</h2>`+(c.part?info(c.part)+(c.y&&!INFO[c.part][2].includes(c.y)?`<p>${c.y}</p>`:''):`<dl><dt>Why</dt><dd>${c.y}</dd></dl>`);if(i==0)h+=`<p class="q">${c.part?'Drag it from the tray onto the glowing spot. Or tap it, then tap the spot.':'Drag from one glowing hole to the other. Or tap one, then the other.'}</p>`}
- else if(B.g&&!st.up)h=`<p class="n">Step ${n+1} of ${total}</p><h2>${n?'Wiring done. Now write the code.':'Write the code'}</h2><p>${n?'The board does nothing until a sketch tells it what those wires are for.':B.idea}</p>${btn('code','Open the sketch','big')}`;
+ else if(B.g&&!st.up)h=`<p class="n">Step ${n+1} of ${total}</p><h2>${n?'Wiring done. Now write the code.':'Write the code'}</h2><p>${n?'The board does nothing until '+(B.py?'a script':'a sketch')+' tells it what those wires are for.':B.idea}</p>${btn('code',B.py?'Open the script':'Open the sketch','big')}`;
  else h=`<p class="n">Step ${total} of ${total}</p><h2>Plug in the USB cable</h2><p>Look over your wires first. In real life this is when you check for shorts.</p>${btn('power','Plug in','big')}`;
  $('#card').innerHTML=h;
  const l=left(),t=$('#tray');t.hidden=!!power||!B.tray.length;
@@ -756,14 +1082,15 @@ function meterHTML(){let v='- - -',t='Tap a hole for the red probe, then another
  if(meter.a&&meter.b){if(power&&R){v=(R.volt(meter.a)-R.volt(meter.b)).toFixed(2)+' V';t=`${nice(meter.a)} measured against ${nice(meter.b)}.`}
   else{const u=wireNets(st,B.mcu),a=u.f(base(meter.a)),b=u.f(base(meter.b)),r=st.parts.find(p=>RV[p.kind]&&!p.burnt&&[a,b].sort().join()==p.legs.map(x=>u.f(base(x))).sort().join());if(a==b){v='Beep, 0 Ω';t='These two points are joined.'}else if(r){v=RV[r.kind]+' Ω';t='You are reading through the resistor.'}else{v='OL';t='No direct connection. OL means open line.'}}}
  return`<h2>Multimeter <small>${power?'DC volts':'continuity'}</small></h2><output class="lcd" id="lcd">${esc(v)}</output><p id="mtx">${esc(t)}</p><p class="q">${power?'':'Power is off, so this checks what is joined. Plug in to read volts.'}</p>${btn('meter','Put the meter away')}`}
-function runHTML(){const P=power,k=B.free?[...(st.parts.some(p=>p.kind=='pot')?['knob']:[]),...(st.parts.some(p=>p.kind=='sonar')?[P.prog?.id=='radar'?'radar':'box']:[])]:B.ctl||[],bs=st.parts.filter(p=>p.kind=='btn');
+function runHTML(){const P=power,k=B.free?[...(st.parts.some(p=>p.kind=='pot')?['knob']:[]),...(st.parts.some(p=>p.kind=='sonar')?[P.prog?.id=='radar'?'radar':'box']:[]),...(st.parts.some(p=>p.kind=='pir')?['walk']:[])]:B.ctl||[],bs=st.parts.filter(p=>p.kind=='btn');
  return`<h2>${B.free?'Powered on':P.run||!B.g?'Running. Try it:':'Powered, but no sketch yet'}</h2>${B.goals.length?`<ul class="goals">${B.goals.map((g,i)=>`<li id="g${i}">${g[0]}</li>`).join('')}</ul>`:''}
  ${bs.length?`<div class="row">${bs.map(b=>`<button class="hold" data-hold="${b.id}">Hold button ${b.tag||''}</button>`).join('')}</div>`:''}
  ${k.includes('knob')?`<label class="f">Turn the knob <input type="range" id="kn" min="0" max="1" step="0.01" value="${knob}"></label>`:''}
  ${k.includes('box')?`<label class="f">Box is <b id="bx">${box}</b> cm away <input type="range" id="br" min="3" max="150" value="${box}"></label>`:''}
  ${k.includes('radar')?'<canvas id="radar" width="600" height="320" aria-label="Radar screen"></canvas><p class="q">Drag the mug on the radar to move it.</p>':''}
+ ${k.includes('walk')?'<div class="row"><button class="hold" data-walk="1">Hold to walk past</button></div>':''}
  ${k.includes('cam')?`<div id="camb"></div>`:''}
- ${P.run&&(P.prog.code||[]).some(c=>/Serial/.test(c[0]))?'<p class="n">Serial Monitor</p><pre id="ser"></pre>':''}
+ ${P.run&&(P.prog.code||[]).some(c=>/Serial|print\(/.test(c[0]))?'<p class="n">'+(B.mcu=='pi'?'Terminal':B.mcu=='pico'?'Shell':'Serial Monitor')+'</p><pre id="ser"></pre>':''}
  <p class="hint" id="help" hidden></p>`}
 function livePanel(){const P=power;if(!P)return;if(meter){const m=$('#lcd');if(m&&meter.a&&meter.b)m.textContent=(R.volt(meter.a)-R.volt(meter.b)).toFixed(2)+' V';return}
  P.met.forEach((m,i)=>$('#g'+i)?.classList.toggle('ok',m));
@@ -774,7 +1101,7 @@ function livePanel(){const P=power;if(!P)return;if(meter){const m=$('#lcd');if(m
 function why(){if(B.free)return'';if(B.g&&!st.up)return'The board has no sketch. Unplug, then open Code.';
  const c=cur();if(c&&!solo)return'Something in the wiring does not match yet. Unplug and look at: '+c.t;
  if(B.g)for(const k in B.g)if(st.g[k]!=B.g[k].a)return B.g[k].h;
- const led=st.parts.find(p=>p.kind=='led');if(led&&R){const d=R.D.find(d=>d.p==led||d.p.id==led.id);if(d&&R.volt(led.legs[1])-R.volt(led.legs[0])>1)return'The LED is in backwards. Unplug, tap it and turn it around.'}
+ const led=st.parts.find(p=>isLed(p.kind));if(led&&R){const d=R.D.find(d=>d.p==led||d.p.id==led.id);if(d&&R.volt(led.legs[1])-R.volt(led.legs[0])>1)return'The LED is in backwards. Unplug, tap it and turn it around.'}
  if(c)return'The code looks right, so check the wiring against the pin numbers.';return''}
 function radar(c,P){const x=c.getContext('2d'),W=600,H=320,ox=300,oy=300,k=280/120;x.fillStyle='#0b2a1c';x.fillRect(0,0,W,H);x.strokeStyle='#2c7a52';x.fillStyle='#7fe0ad';x.lineWidth=2;x.font='16px system-ui';for(const d of[40,80,120]){x.beginPath();x.arc(ox,oy,d*k,Math.PI,0);x.stroke();x.fillText(d+' cm',ox+4,oy-d*k+18)}
  for(let a=30;a<180;a+=30){x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+Math.cos(a*Math.PI/180)*280,oy-Math.sin(a*Math.PI/180)*280);x.stroke()}
@@ -783,9 +1110,11 @@ function radar(c,P){const x=c.getContext('2d'),W=600,H=320,ox=300,oy=300,k=280/1
  for(const[a,d,t]of P.dots){const q=at(a,d);x.globalAlpha=1-(P.t-t)/7;x.fillStyle='#5dffa9';x.beginPath();x.arc(...q,7,0,7);x.fill()}x.globalAlpha=1;
  const e=at(P.g.sep=='print'?90:servoA,120);x.strokeStyle='#5dffa9';x.lineWidth=5;x.beginPath();x.moveTo(ox,oy);x.lineTo(...e);x.stroke();
  const m=at(obj.a,obj.d);x.lineWidth=4;x.strokeStyle='#fff';x.strokeRect(m[0]-13,m[1]-14,26,28);x.beginPath();x.arc(m[0]+15,m[1],7,-1.5,1.5);x.stroke()}
-const ICON=(()=>{const f=(k,L)=>L;const r=(c,b)=>`<path d="M4 20H52" stroke="#9aa0a6" stroke-width="3"/><rect x="13" y="13" width="30" height="14" rx="6" fill="${c}"/>${b.map((x,i)=>`<rect x="${18+i*6}" y="13" width="3.6" height="14" fill="${x}"/>`).join('')}<rect x="37" y="13" width="2.6" height="14" fill="#c9a227"/>`;
+const ICON=(()=>{const LI=c=>`<path d="M24 22v16M32 22v11" stroke="#9aa0a6" stroke-width="3"/><path d="M18 24V13a10 10 0 0 1 20 0v11z" fill="${c}"/>`;const r=(c,b)=>`<path d="M4 20H52" stroke="#9aa0a6" stroke-width="3"/><rect x="13" y="13" width="30" height="14" rx="6" fill="${c}"/>${b.map((x,i)=>`<rect x="${18+i*6}" y="13" width="3.6" height="14" fill="${x}"/>`).join('')}<rect x="37" y="13" width="2.6" height="14" fill="#c9a227"/>`;
  return{r220:r('#7fc4dd',BANDS.r220),r1k:r('#d9c08f',BANDS.r1k),r10k:r('#d9c08f',BANDS.r10k),
  led:'<path d="M24 22v16M32 22v11" stroke="#9aa0a6" stroke-width="3"/><path d="M18 24V13a10 10 0 0 1 20 0v11z" fill="#e8473a"/>',
+ ledy:LI('#ffcf33'),ledg:LI('#35b56a'),
+ pir:'<rect x="6" y="20" width="44" height="14" rx="2" fill="#1c7a46"/><path d="M12 21a16 16 0 0 1 32 0z" fill="#f4f4f0" stroke="#c9c9c0"/><path d="M20 20l3-12M28 20V6M36 20l-3-12" stroke="#d3d3ca" stroke-width="1.5"/>',
  rgb:'<path d="M20 22v11M25 22v16M31 22v11M36 22v11" stroke="#9aa0a6" stroke-width="2.4"/><path d="M17 24V13a11 11 0 0 1 22 0v11z" fill="#eef2f4" stroke="#aab2b8"/><circle cx="23" cy="15" r="3" fill="#e23b2e"/><circle cx="29" cy="12" r="3" fill="#159a55"/><circle cx="33" cy="17" r="3" fill="#2366e8"/>',
  btn:'<path d="M17 4v32M39 4v32" stroke="#9aa0a6" stroke-width="3"/><rect x="13" y="8" width="30" height="24" rx="3" fill="#5d636a"/><circle cx="28" cy="20" r="8" fill="#22262a"/>',
  pot:'<path d="M16 24v14M28 24v14M40 24v14" stroke="#9aa0a6" stroke-width="3"/><rect x="8" y="8" width="40" height="20" rx="4" fill="#d5732a"/><circle cx="28" cy="16" r="11" fill="#c8cdd2"/><path d="M28 16v-9" stroke="#333" stroke-width="3"/>',
@@ -798,31 +1127,32 @@ const ICON=(()=>{const f=(k,L)=>L;const r=(c,b)=>`<path d="M4 20H52" stroke="#9a
 /* ---------- Code sheet, dialogs, win ---------- */
 function dialog(h,c=''){const d=$('#dlg');d.className=c;d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0}
 const fillCode=(b,g)=>b.code.map(c=>c[0]).join('\n').replace(/{{(\w+)}}/g,(_,k)=>g(k));
-function hl(s){return esc(s).replace(/(&#34;.*?&#34;)|\b(void|int|const|float|long|for|if|else|return|unsigned|boolean|char|while)\b|(#\w+)/g,(m,a,b,c)=>`<i class="${a?'s':b?'k':'d'}">${m}</i>`)}
+function hl(s){return esc(s).replace(/(&#34;.*?&#34;)|\b(void|int|const|float|long|for|if|else|elif|return|unsigned|boolean|char|while|from|import|def|in|and|or|not|True|False)\b|(#\w+)/g,(m,a,b,c)=>`<i class="${a?'s':b?'k':'d'}">${m}</i>`)}
 function codeSheet(){if(B.free){const b=BUILDS.find(b=>b.id==st.sketch);return b?dialog(`<h2>${b.name}</h2>${b.code.map(c=>`<pre class="c">${hl(c[0].replace(/^\n/,'').replace(/{{(\w+)}}/g,(_,k)=>b.g[k].a))}</pre><p>${esc(c[1])}</p>`).join('')}<div class="foot">${btn('close','Close')}</div>`,'code'):toast('Pick a sketch first.')}
  const body=B.code.map(c=>`<pre class="c">${hl(c[0].replace(/^\n/,'')).replace(/{{(\w+)}}/g,(_,k)=>`<select data-gap="${k}" aria-label="Fill the blank" class="${st.g[k]?'':'todo'}"><option value="">choose</option>${B.g[k].o.map(o=>`<option ${st.g[k]==o?'selected':''}>${esc(o)}</option>`).join('')}</select>`)}</pre><p>${esc(c[1])}</p>`).join('');
  dialog(`<h2>${esc(B.name)}</h2><p>Fill the yellow blanks, then upload. A wrong choice will still run, so you can see what it does.</p>${body}<div class="foot">${btn('upload','Upload and run','big')}${btn('close','Back')}</div>`,'code');upd()}
 function upd(){const b=$('[data-do=upload]');if(b)b.disabled=!gapsDone()}
-function win(){const id=B.id,k=save.done[id]||0;save.done[id]=Math.max(k,solo?2:1);persist();setTimeout(()=>{if(!B||B.id!=id||!power||$('#dlg').open)return;const i=BUILDS.indexOf(B),nx=BUILDS[i+1];
- dialog(`<h2>${solo?'Built from memory':'It works'}</h2><p>${esc(B.idea)}</p><h3>When you build it for real</h3><ul>${B.real.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><h3>Try next</h3><p>${esc(B.more)}</p><p class="q">Source: ${esc(B.src)}</p><div class="foot">${nx?btn('next','Next: '+nx.name,'big'):''}${solo||!B.steps.length?'':btn('solo','Build it from memory')}${B.code?btn('copy','Copy the sketch'):''}${btn('close','Keep playing')}</div>`,'win')},1100)}
+function win(){const id=B.id,k=save.done[id]||0;save.done[id]=Math.max(k,solo?2:1);persist();setTimeout(()=>{if(!B||B.id!=id||!power&&!B.lab||$('#dlg').open)return;const i=BUILDS.indexOf(B),nx=BUILDS[i+1];
+ dialog(`<h2>${solo?'Built from memory':'It works'}</h2><p>${esc(B.idea)}</p><h3>When you build it for real</h3><ul>${B.real.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><h3>Try next</h3><p>${esc(B.more)}</p><p class="q">Source: ${esc(B.src)}</p><div class="foot">${nx?btn('next','Next: '+nx.name,'big'):''}${solo||!B.steps.length?'':btn('solo','Build it from memory')}${B.code&&!B.lab?btn('copy',B.py?'Copy the script':'Copy the sketch'):''}${btn('close','Keep playing')}</div>`,'win')},B.lab?1500:1100)}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)}
 
 /* ---------- Screens ---------- */
-function open(b,so=false){B=b;solo=so;free=!!b.free;hist=[];sel=arm=meter=drag=null;hintOn=false;power=null;cancelAnimationFrame(raf);servoA=90;knob=.62;
+function open(b,so=false){B=b;solo=so;free=!!b.free;hist=[];sel=arm=meter=drag=null;hintOn=false;power=null;cancelAnimationFrame(raf);servoA=90;knob=.62;walk=false;
  const s=save.st[b.id+(so?'-solo':'')];st=s?{parts:s.parts,wires:s.wires,g:s.g||{}}:{parts:[],wires:[],g:{}};uid=Date.now()%1e7;
- save.last=b.id;$('#home').hidden=true;$('#bench').hidden=false;$('#ttl').textContent=b.name;scrollTo(0,0);draw();panel();persist()}
-function home(){if(power)unplug();B=null;$('#bench').hidden=true;$('#home').hidden=false;renderHome()}
+ save.last=b.id;$('#home').hidden=true;$('#bench').hidden=false;$('#ttl').textContent=b.name;scrollTo(0,0);draw();if(b.lab)labOpen();panel();persist()}
+function home(){if(power)unplug();B=null;L=null;cancelAnimationFrame(raf);$('#bg').innerHTML='';$('#bench').hidden=true;$('#home').hidden=false;renderHome()}
 function renderHome(){const next=BUILDS.find(b=>!save.done[b.id])||BUILDS[0],n=BUILDS.filter(b=>save.done[b.id]).length;
  $('#go').textContent=(n?'Next up: ':'Start: ')+next.name;$('#go').dataset.b=next.id;$('#cnt').textContent=n?`${n} of ${BUILDS.length} built`:'';
- for(const m of['uno','esp'])$('#l-'+m).innerHTML=BUILDS.filter(b=>b.mcu==m).map(b=>`<li><button data-b="${b.id}"><b>${b.name}</b><span>${b.sum}</span><em class="${save.done[b.id]?'ok':''}">${save.done[b.id]==2?'From memory':save.done[b.id]?'Built':'About '+b.time+' for real'}</em></button></li>`).join('')+`<li><button data-free="${m}"><b>Free bench</b><span>All the parts, no instructions. Wire up whatever you like.</span><em>Open</em></button></li>`;
- $('#dr').innerHTML=DRAWER.map(([t,l])=>`<section><h3>${t}</h3>${l.map(([a,k,d])=>`<p><b>${a}</b> ${d} <small>${k=='EF'?'Both kits':k=='E'?'ELEGOO':'Freenove'}</small></p>`).join('')}</section>`).join('')}
+ for(const m of['uno','esp','lab','pico','pi'])$('#l-'+m).innerHTML=BUILDS.filter(b=>b.mcu==m).map(b=>`<li><button data-b="${b.id}"><b>${b.name}</b><span>${b.sum}</span><em class="${save.done[b.id]?'ok':''}">${save.done[b.id]==2?'From memory':save.done[b.id]?(b.lab?'Done':'Built'):'About '+b.time+' for real'}</em></button></li>`).join('')+(m=='lab'?'':`<li><button data-free="${m}"><b>Free bench</b><span>All the parts, no instructions. Wire up whatever you like.</span><em>Open</em></button></li>`);
+ $('#dr').innerHTML=DRAWER.map(([t,l])=>`<section><h3>${t}</h3>${l.map(([a,k,d])=>`<p><b>${a}</b> ${d} <small>${k=='EF'?'Both kits':{E:'ELEGOO',F:'Freenove',N:'To buy',P:'Printer'}[k]}</small></p>`).join('')}</section>`).join('')}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.b)return open(BUILDS.find(b=>b.id==d.b));if(d.free)return open(FREE(d.free));
  const A={home,power:()=>plug(),code:()=>{if(power)unplug();codeSheet()},undo,meter:()=>{meter=meter?null:{};sel=arm=null;drawTop();panel()},close:()=>$('#dlg').close(),rm:()=>remove(sel),flip:()=>flip(sel),unsel:()=>select(sel),fit:fitView,hint:()=>{hintOn=true;drawGhost();panel()},
   upload:()=>{st.up=true;$('#dlg').close();persist();plug(true)},fixed:()=>{const p=st.parts.find(p=>p.id==d.id);if(p)p.burnt=false;$('#dlg').close();drawTop();panel();persist()},
   next:()=>{$('#dlg').close();open(BUILDS[BUILDS.indexOf(B)+1])},solo:()=>{$('#dlg').close();delete save.st[B.id+'-solo'];open(B,true)},
-  copy:()=>{const s='// '+B.name+'\n'+fillCode(B,k=>B.g[k].a)+'\n';navigator.clipboard?.writeText(s).then(()=>t.textContent='Copied',()=>{t.textContent='Copy blocked here'})},
+  copy:()=>{const s=(B.py?'# ':'// ')+B.name+'\n'+fillCode(B,k=>B.g[k].a)+'\n';navigator.clipboard?.writeText(s).then(()=>t.textContent='Copied',()=>{t.textContent='Copy blocked here'})},
+  why:()=>labIntro(),notes:()=>dialog(`<h2>Build it for real</h2><ul>${B.real.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><h3>Try next</h3><p>${esc(B.more)}</p><p class="q">Source: ${esc(B.src)}</p><button class="big" data-do="close">Close</button>`),
   clear:()=>{if(power)unplug();commit(()=>{st.parts=[];st.wires=[];st.g={};st.up=false})},
   cam:()=>{power.cam=true;$('#camb').innerHTML=CAMV}};A[d.do]?.()});
 const CAMV='<svg class="camv" viewBox="0 0 320 180"><rect width="320" height="180" fill="#8fb6c9"/><path d="M0 118h320v62H0z" fill="#b98a54"/><rect x="28" y="20" width="70" height="60" fill="#dff1fa" stroke="#fff" stroke-width="5"/><g class="bob"><rect x="190" y="84" width="46" height="48" rx="5" fill="#e23b2e"/><path d="M236 94q20 0 20 14t-20 14" fill="none" stroke="#e23b2e" stroke-width="8"/></g><path d="M60 160V96l24-20 24 20v64z" fill="#4a5a3f"/><circle cx="296" cy="18" r="6" fill="#e23b2e"/><text x="284" y="23" text-anchor="end" fill="#fff" font-size="13" font-weight="700">Live</text></svg>';
@@ -833,9 +1163,10 @@ $('#tray').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tr
 let trayS=null;
 addEventListener('pointermove',e=>{if(!trayS||drag)return;const dx=e.clientX-trayS.x,dy=e.clientY-trayS.y;if(Math.hypot(dx,dy)>8){if(!trayS.touch||Math.abs(dy)>Math.abs(dx)*.6){startPart(trayS.k,trayS.e);trayS=null;moveDrag(e)}else trayS=null}});
 addEventListener('pointerup',e=>{if(!trayS)return;const s=trayS;trayS=null;startPart(s.k,s.e);endDrag(e)});addEventListener('pointercancel',()=>trayS=null);
-document.addEventListener('pointerdown',e=>{const h=e.target.closest?.('[data-hold]');if(h){press(h.dataset.hold,true);const off=()=>{press(h.dataset.hold,false);removeEventListener('pointerup',off);removeEventListener('pointercancel',off)};addEventListener('pointerup',off);addEventListener('pointercancel',off)}
+document.addEventListener('pointerdown',e=>{const wk=e.target.closest?.('[data-walk]');if(wk){walk=true;const off=()=>{walk=false;removeEventListener('pointerup',off);removeEventListener('pointercancel',off)};addEventListener('pointerup',off);addEventListener('pointercancel',off)}
+ const h=e.target.closest?.('[data-hold]');if(h){press(h.dataset.hold,true);const off=()=>{press(h.dataset.hold,false);removeEventListener('pointerup',off);removeEventListener('pointercancel',off)};addEventListener('pointerup',off);addEventListener('pointercancel',off)}
  if(e.target.id=='radar'){const c=e.target,mv=q=>{const r=c.getBoundingClientRect(),x=((q.clientX-r.left)/r.width*600-300)/(280/120),y=(300-(q.clientY-r.top)/r.height*320)/(280/120);obj={a:Math.max(20,Math.min(160,Math.atan2(y,x)*180/Math.PI)),d:Math.max(12,Math.min(115,Math.hypot(x,y)))}};mv(e);const off=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',off)};addEventListener('pointermove',mv);addEventListener('pointerup',off)}});
-addEventListener('keydown',e=>{if(!B||$('#dlg').open||/INPUT|SELECT/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();undo()}if((e.key=='Delete'||e.key=='Backspace')&&sel&&!power)remove(sel);if(e.key=='Escape'&&(sel||arm)){sel=arm=null;drawTop();panel()}});
+addEventListener('keydown',e=>{if(!B||B.lab||$('#dlg').open||/INPUT|SELECT/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();undo()}if((e.key=='Delete'||e.key=='Backspace')&&sel&&!power)remove(sel);if(e.key=='Escape'&&(sel||arm)){sel=arm=null;drawTop();panel()}});
 renderHome();
 
 }
