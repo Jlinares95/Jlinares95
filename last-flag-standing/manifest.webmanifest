@@ -1,0 +1,1 @@
+{"name": "Last Flag Standing", "short_name": "Last Flag", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1c5a6b", "theme_color": "#123640", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
