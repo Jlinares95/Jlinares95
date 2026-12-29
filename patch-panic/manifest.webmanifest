@@ -1,0 +1,16 @@
+{
+ "name": "Patch Panic",
+ "short_name": "Patch Panic",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2d5fd0",
+ "theme_color": "#14214d",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
